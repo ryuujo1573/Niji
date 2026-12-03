@@ -1,0 +1,175 @@
+{
+  "apiVersion": "fcms.zako.tv/v1alpha1",
+  "kind": "EnterpriseDeployment",
+  "metadata": {
+    "name": "pub-enterprise",
+    "version": "0.1.0"
+  },
+  "spec": {
+    "composition": {
+      "schemaVersion": 1,
+      "components": [
+        {
+          "id": "store.d1",
+          "version": "0.1.0"
+        },
+        {
+          "id": "artifacts.r2",
+          "version": "0.1.0"
+        },
+        {
+          "id": "security.rbac",
+          "version": "0.1.0"
+        },
+        {
+          "id": "access.local",
+          "version": "0.1.0"
+        },
+        {
+          "id": "compiler.frontend",
+          "version": "0.1.0"
+        },
+        {
+          "id": "rendering.snapshot",
+          "version": "0.1.0"
+        },
+        {
+          "id": "management.default",
+          "version": "0.1.0"
+        },
+        {
+          "id": "model.workers-ai",
+          "version": "0.1.0"
+        },
+        {
+          "id": "agents.default",
+          "version": "0.1.0"
+        },
+        {
+          "id": "renderer.astro",
+          "version": "0.1.0"
+        },
+        {
+          "id": "renderer.nunjucks",
+          "version": "0.1.0"
+        },
+        {
+          "id": "browser.cells",
+          "version": "0.1.0"
+        },
+        {
+          "id": "studio.default",
+          "version": "0.1.0"
+        },
+        {
+          "id": "rpc.http",
+          "version": "0.1.0"
+        },
+        {
+          "id": "mail.cloudflare",
+          "version": "0.1.0"
+        }
+      ]
+    },
+    "infrastructure": {
+      "provider": "cloudflare",
+      "stage": "poc",
+      "workerName": "pub-enterprise",
+      "databaseName": "pub-enterprise-db",
+      "artifactBucketName": "pub-enterprise-artifacts",
+      "compatibilityDate": "2026-10-12",
+      "compatibilityFlags": [
+        "nodejs_compat"
+      ],
+      "workerEntry": "dist/worker.js",
+      "assetsDirectory": "dist/assets",
+      "workersDev": true,
+      "routes": [
+        { "pattern": "zako.tv/pub", "zoneName": "zako.tv" },
+        { "pattern": "zako.tv/pub/*", "zoneName": "zako.tv" }
+      ],
+      "observability": {
+        "logs": true,
+        "traces": true,
+        "samplingRate": 1
+      },
+      "state": "local",
+      "artifactRetentionDays": 30
+    },
+    "secrets": {
+      "SESSION_SECRET": {
+        "source": "environment",
+        "key": "SESSION_SECRET"
+      },
+      "BOOTSTRAP_SECRET": {
+        "source": "environment",
+        "key": "BOOTSTRAP_SECRET"
+      }
+    },
+    "runtime": {
+      "schemaVersion": 1,
+      "name": "enterprise",
+      "version": "0.1.0",
+      "mounts": [
+        { "origin": "https://zako.tv", "basePath": "/pub" },
+        { "origin": "https://pub-enterprise.me-0bb.workers.dev", "basePath": "" },
+        { "origin": "http://127.0.0.1:8787", "basePath": "" },
+        { "origin": "http://127.0.0.1:8787", "basePath": "/pub" },
+        { "origin": "http://localhost:8787", "basePath": "" },
+        { "origin": "http://localhost:8787", "basePath": "/pub" }
+      ],
+      "tenants": [
+        {
+          "id": "alpha",
+          "name": "Alpha Studio",
+          "brandColor": "#135c47",
+          "locales": [
+            "en",
+            "zh-CN",
+            "ja"
+          ]
+        },
+        {
+          "id": "beta",
+          "name": "Beta Works",
+          "brandColor": "#244d91",
+          "locales": [
+            "en",
+            "zh-CN",
+            "ja"
+          ]
+        }
+      ],
+      "renderers": [
+        "astro",
+        "nunjucks"
+      ],
+      "defaultRenderer": "astro",
+      "features": {
+        "agents": true,
+        "approvals": true,
+        "audit": true
+      },
+      "ai": {
+        "provider": "workers-ai",
+        "model": "@cf/meta/llama-3.1-8b-instruct-fp8",
+        "allowedModels": [
+          "@cf/meta/llama-3.1-8b-instruct-fp8"
+        ]
+      },
+      "identity": {
+        "mode": "invite-only",
+        "invitationTtlSeconds": 172800,
+        "challengeTtlSeconds": 300,
+        "origins": [
+          "https://zako.tv",
+          "https://pub-enterprise.me-0bb.workers.dev",
+          "http://127.0.0.1:8787",
+          "http://localhost:8787"
+        ],
+        "rpName": "FCMS Enterprise Studio",
+        "sender": "invites@zako.tv"
+      }
+    }
+  }
+}
