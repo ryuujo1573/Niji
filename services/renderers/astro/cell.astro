@@ -1,0 +1,36 @@
+---
+import type { PageModel } from "@zako.tv/frontend-protocol";
+
+interface Props {
+  cell: PageModel["cells"][number];
+  locale: PageModel["locale"];
+}
+
+const { cell, locale } = Astro.props;
+const labels = {
+  en: { increment: "Add one", count: "Current count", open: "Explore workspace" },
+  "zh-CN": { increment: "加一", count: "当前计数", open: "探索工作空间" },
+  ja: { increment: "1 を追加", count: "現在のカウント", open: "ワークスペースを見る" },
+}[locale];
+const initialValue = Number.isFinite(cell.initialValue) ? cell.initialValue : 0;
+---
+<section
+  id={`cell-${cell.instanceId}`}
+  class:list={["fc-cell", `fc-${cell.kind}`]}
+  aria-labelledby={`title-${cell.instanceId}`}
+  data-fc-id={cell.instanceId}
+  data-fc-kind={cell.kind}
+  data-fc-renderer="astro"
+  data-locale={locale}
+  data-fc-initial={cell.kind === "counter" ? initialValue : undefined}
+>
+  <h2 id={`title-${cell.instanceId}`}>{cell.title}</h2>
+  <p class="cell-body">{cell.body}</p>
+  {cell.kind === "hero" && <a class="button" href="#workspace">{cell.actionLabel ?? labels.open}</a>}
+  {cell.kind === "counter" && (
+    <div class="counter-controls">
+      <output class="counter-value" data-fc-value aria-live="polite" aria-label={labels.count}>{initialValue}</output>
+      <button class="button" type="button" data-fc-increment>{cell.actionLabel ?? labels.increment}</button>
+    </div>
+  )}
+</section>

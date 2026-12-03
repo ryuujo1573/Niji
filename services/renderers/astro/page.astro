@@ -1,0 +1,50 @@
+---
+import type { PageModel } from "@zako.tv/frontend-protocol";
+import Cell from "./cell.astro";
+
+interface Props {
+  model: PageModel;
+  fragments?: readonly string[];
+  assets?: { composer: string; style: string; favicon: string; theme: string };
+}
+
+const { model, fragments, assets = { composer: "/assets/composer.js", style: "/assets/style.css", favicon: "/assets/favicon.svg", theme: `/themes/${encodeURIComponent(model.tenant.id)}.css` } } = Astro.props;
+const labels = {
+  en: { skip: "Skip to content", workspace: "Your workspace", footer: "Built around your business" },
+  "zh-CN": { skip: "跳到主要内容", workspace: "你的工作空间", footer: "围绕你的业务构建" },
+  ja: { skip: "本文へスキップ", workspace: "あなたのワークスペース", footer: "ビジネスに合わせた体験" },
+}[model.locale];
+---
+<!doctype html>
+<html lang={model.locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{model.title}</title>
+    <meta name="description" content={model.description} />
+    <meta name="fcms-release" content={model.releaseDigest} />
+    <link rel="icon" type="image/svg+xml" href={assets.favicon} />
+    <link rel="stylesheet" href={assets.style} />
+    <link rel="stylesheet" href={assets.theme} />
+    <script is:inline type="module" src={assets.composer}></script>
+  </head>
+  <body data-tenant={model.tenant.id} data-release={model.releaseDigest} data-locale={model.locale} data-document-renderer="astro">
+    <a class="skip-link" href="#main-content">{labels.skip}</a>
+    <div class="page-shell">
+      <header class="site-header"><a class="brand" href="/">{model.tenant.name}</a></header>
+      <main id="main-content" tabindex="-1">
+        <div class="page-intro">
+          <p class="eyebrow">{labels.workspace}</p>
+          <h1>{model.title}</h1>
+          <p>{model.description}</p>
+        </div>
+        <div id="workspace" class="cell-grid">
+          {model.cells.map((cell, index) => fragments
+            ? <Fragment set:html={fragments[index]} />
+            : <Cell cell={cell} locale={model.locale} />)}
+        </div>
+      </main>
+      <footer class="site-footer"><span>{model.tenant.name}</span><span>{labels.footer}</span></footer>
+    </div>
+  </body>
+</html>

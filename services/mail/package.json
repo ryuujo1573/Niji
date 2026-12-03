@@ -1,0 +1,12 @@
+{
+  "name": "@zako.tv/mail",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "dependencies": {
+    "@zako.tv/mail-protocol": "workspace:*",
+    "@zako.tv/identity-protocol": "workspace:*"
+  }
+}

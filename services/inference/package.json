@@ -1,0 +1,1 @@
+{"name":"@zako.tv/inference","version":"0.1.0","type":"module","exports":"./index.ts","dependencies":{"@zako.tv/agent-protocol":"workspace:*","@zako.tv/identity-protocol":"workspace:*","effect":"4.0.5"}}

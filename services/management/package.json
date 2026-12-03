@@ -1,0 +1,1 @@
+{"name":"@zako.tv/management","version":"0.1.0","type":"module","exports":{".":"./index.ts"},"dependencies":{"@zako.tv/control-protocol":"workspace:*","@zako.tv/frontend-protocol":"workspace:*","@zako.tv/identity-protocol":"workspace:*","@zako.tv/composition":"workspace:*","@zako.tv/security":"workspace:*","effect":"4.0.5"}}

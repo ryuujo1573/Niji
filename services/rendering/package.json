@@ -1,0 +1,15 @@
+{
+  "name": "@zako.tv/rendering",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": "./index.ts",
+  "dependencies": {
+    "@zako.tv/astro": "workspace:*",
+    "@zako.tv/nunjucks": "workspace:*",
+    "@zako.tv/composition": "workspace:*",
+    "@zako.tv/control-protocol": "workspace:*",
+    "@zako.tv/frontend-protocol": "workspace:*",
+    "@zako.tv/identity-protocol": "workspace:*"
+  }
+}

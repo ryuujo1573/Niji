@@ -1,0 +1,12 @@
+<section id="cell-{{ cell.instanceId }}" class="fc-cell fc-{{ cell.kind }}" aria-labelledby="title-{{ cell.instanceId }}" data-fc-id="{{ cell.instanceId }}" data-fc-kind="{{ cell.kind }}" data-fc-renderer="nunjucks" data-locale="{{ locale }}"{% if cell.kind == "counter" %} data-fc-initial="{{ initialValue }}"{% endif %}>
+  <h2 id="title-{{ cell.instanceId }}">{{ cell.title }}</h2>
+  <p class="cell-body">{{ cell.body }}</p>
+  {% if cell.kind == "hero" %}
+    <a class="button" href="#workspace">{{ cell.actionLabel | default(labels.open, true) }}</a>
+  {% elif cell.kind == "counter" %}
+    <div class="counter-controls">
+      <output class="counter-value" data-fc-value aria-live="polite" aria-label="{{ labels.count }}">{{ initialValue }}</output>
+      <button class="button" type="button" data-fc-increment>{{ cell.actionLabel | default(labels.increment, true) }}</button>
+    </div>
+  {% endif %}
+</section>

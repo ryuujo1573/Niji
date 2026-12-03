@@ -1,0 +1,19 @@
+{
+  "name": "@zako.tv/access",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "dependencies": {
+    "@simplewebauthn/server": "14.0.3",
+    "@zako.tv/control-protocol": "workspace:*",
+    "@zako.tv/frontend-protocol": "workspace:*",
+    "@zako.tv/identity-protocol": "workspace:*",
+    "@zako.tv/security": "workspace:*",
+    "@zako.tv/mail-protocol": "workspace:*"
+  },
+  "devDependencies": {
+    "@zako.tv/persistence": "workspace:*"
+  }
+}
