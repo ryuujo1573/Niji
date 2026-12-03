@@ -1,0 +1,13 @@
+import { layers } from './architecture';
+
+export const sculptureModel = [
+  { symbol: 'A protective horizon', verb: 'Protect', summary: 'Meet the outside world. Filter what crosses into the system.', action: 'Filter a request', result: 'The boundary admits normalized traffic and turns the rest away.', detail: 'Connection and request controls belong here. Identity and resource decisions continue at their own boundaries.' },
+  { symbol: 'Copies, close at hand', verb: 'Deliver', summary: 'Keep a public copy nearby. A cache hit saves a trip to the origin.', action: 'Make a cache hit', result: 'A nearby copy answers. The application does no work on this illustrated hit.', detail: 'Only deliberately cache eligible public responses. Locale and tenant variants must be part of the cache contract.' },
+  { symbol: 'An identity threshold', verb: 'Verify', summary: 'The source site begins here. Establish identity, then choose the right route.', action: 'Open the threshold', result: 'Entry identity is established. Each service still authorizes its own resources.', detail: 'SSO and OIDC access establish the actor context. A successful login does not grant every protected action.' },
+  { symbol: 'One composed surface', verb: 'Experience', summary: 'Many fragments become one coherent page, with one document owner.', action: 'Compose the page', result: 'Fragments settle into their slots. One owner keeps the document coherent.', detail: 'Astro, Next.js and Nunjucks are alternative document owners. Browser modules, server fragments and page delegation have distinct contracts.' },
+  { symbol: 'Rules that fit together', verb: 'Decide', summary: 'A domain core holds its invariants. Plugins join through explicit contracts.', action: 'Join the pieces', result: 'The domain pieces meet. Their rules remain with the service that owns them.', detail: 'The central piece owns domain invariants; extensions compose through ports and contracts. A plugin boundary is not automatically a DDD bounded context. Each domain still authorizes its exact mutations.' },
+  { symbol: 'A place to run and persist', verb: 'Run', summary: 'Give each workload execution, storage and a governed lifecycle.', action: 'Run a workload', result: 'Work executes and a result persists. Infrastructure stays an explicit binding.', detail: 'Compute, storage, workload identity and discovery support the system. Runtime is a responsibility, not a universal next network hop.' },
+] as const;
+
+export const layerPosition = (index: number) => [3.8, 2.5, .92, -.7, -2.02, -3.25][index];
+export const layerEntries = layers.map((layer, index) => ({ ...layer, ...sculptureModel[index], index, y: layerPosition(index) }));

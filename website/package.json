@@ -1,0 +1,24 @@
+{
+  "name": "@zako.tv/pub-docs",
+  "type": "module",
+  "version": "0.0.1",
+  "packageManager": "bun@1.4.3",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.42.6",
+    "@astrojs/starlight-tailwind": "^5.0.0",
+    "@tailwindcss/vite": "^4.3.3",
+    "astro": "^7.2.10",
+    "cookie": "^2.0.1",
+    "daisyui": "^5.7.50",
+    "sharp": "^0.35.3",
+    "tailwindcss": "^4.3.3",
+    "three": "^0.186.1"
+  }
+}

@@ -1,0 +1,14 @@
+@layer base, starlight, theme, components, utilities;
+
+@import '@astrojs/starlight-tailwind';
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+@plugin "daisyui" {
+	themes:
+		light --default,
+		dark;
+}
+
+:root{--sl-color-accent-low:#183f32;--sl-color-accent:#398365;--sl-color-accent-high:#c8e1ca}
+:root[data-theme='light']{--sl-color-accent-low:#edf3e7;--sl-color-accent:#307758;--sl-color-accent-high:#204a37}

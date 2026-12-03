@@ -1,0 +1,74 @@
+---
+import Icon from '../components/AtlasIcon.astro';
+import { aspects } from '../data/architecture';
+import { layerEntries } from '../data/sculpture-model';
+import '../styles/world.css';
+const lensIcons = ['globe', 'pulse', 'shield', 'tenant', 'rpc'];
+const objectIcons = ['globe', 'rpc', 'shield', 'book', 'grid', 'layers'];
+---
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f4ee" />
+    <meta name="description" content="An open, tactile model of a composable web platform. Explore six architectural objects and discover the contracts they carry." />
+    <title>Architecture, made tangible · Pub</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip-link" href="#object-access">Explore with the keyboard</a>
+    <main class="world" id="world" tabindex="-1" aria-label="Interactive platform architecture">
+      <div id="world-canvas" class="world-canvas"></div>
+      <div class="paper-light" aria-hidden="true"></div>
+      <header class="world-header">
+        <a class="wordmark" href="/" aria-label="Pub architecture home"><Icon name="layers" size={22} /><strong>pub.</strong><span>an explorable architecture</span></a>
+        <div class="header-actions">
+          <button id="whole-system" class="whole-system" hidden><Icon name="reset" size={14} /><span>Whole system</span></button>
+          <button class="theme-button" id="theme-toggle" aria-label="Switch to dark theme"><span class="light-theme-icon"><Icon name="sun" size={18} /></span><span class="dark-theme-icon" hidden><Icon name="moon" size={18} /></span></button>
+          <button id="motion-toggle" class="motion-button" aria-label="Pause motion"><span class="pause-icon"><Icon name="pause" size={15} /></span><span class="play-icon" hidden><Icon name="play" size={15} /></span></button>
+        </div>
+      </header>
+      <section class="intro" id="intro">
+        <span class="overline"><span></span> A SYSTEM IN SIX PARTS</span>
+        <h1>Architecture,<br />made tangible<span>.</span></h1>
+        <p>Six familiar objects.<br />Watch each boundary work.</p>
+        <span class="intro-hint"><span class="hint-orbit" aria-hidden="true"></span>Select an object. Watch cause become effect.</span>
+      </section>
+      <section class="flow-story" id="flow-story" aria-label="Aspect data story" hidden>
+        <span class="overline"><span></span><span id="flow-perspective"></span><span class="example-badge">EXAMPLE</span></span>
+        <h2 id="flow-entity"></h2>
+        <div class="flow-route"><span class="flow-kind" id="flow-kind"></span><span id="flow-route"></span></div>
+        <div class="entity-identity" id="entity-identity"></div>
+        <div class="entity-fields" id="entity-fields" aria-label="Entity and operation context"></div>
+        <p class="entity-relation" id="entity-relation"></p>
+        <div class="flow-step-heading"><span id="flow-counter"></span><h3 id="flow-title"></h3></div>
+        <p id="flow-note"></p>
+        <div class="flow-controls"><button id="flow-previous" aria-label="Previous example step">←</button><span class="flow-stepping-hint">step through</span><button id="flow-next" aria-label="Next example step">→</button><span class="flow-progress" id="flow-progress" aria-label="Example progress"></span></div>
+        <div class="operation-state"><span class="operation-dot"></span><span id="flow-beat">Arriving at the boundary</span></div>
+      </section>
+      <div id="object-access" class="object-access" aria-label="Architecture objects">
+        {layerEntries.map(entry => <button class="object-hotspot" data-object={entry.index} aria-label={`Explore ${entry.name}: ${entry.symbol}`} aria-pressed="false"><span>{entry.name}</span></button>)}
+      </div>
+      <div id="hover-caption" class="hover-caption" role="tooltip" hidden><span id="hover-number"></span><strong id="hover-name"></strong><span id="hover-role"></span></div>
+      <section class="focus-story" id="focus-story" aria-label="Selected object" hidden>
+        <div class="story-index"><span id="story-number">02</span><span class="index-rule"></span><span id="story-symbol">An identity threshold</span></div>
+        <h2 id="story-title">Gateway</h2>
+        <p id="story-summary"></p>
+        <div class="mechanism-readout"><span class="overline" id="mechanism-phase"></span><p id="mechanism-fact"></p><div id="mechanism-stages" class="mechanism-stages" aria-hidden="true"></div></div>
+        <div class="object-pagination"><button id="previous-object" aria-label="Previous layer"><span aria-hidden="true">←</span></button><span id="position-readout">02 / 06</span><button id="next-object" aria-label="Next layer"><span aria-hidden="true">→</span></button></div>
+      </section>
+      <div class="fallback-world" id="fallback-world" hidden><p>Explore the same model through its symbols.</p><div>{layerEntries.map((entry, i) => <button data-fallback={i}><Icon name={objectIcons[i]} size={36} /><span>{entry.name}</span><small>{entry.verb}</small></button>)}</div></div>
+      <div class="world-footer">
+        <div class="scene-hint"><span class="hint-orbit" aria-hidden="true"></span><span id="gesture-hint">Drag to turn · Scroll to explore the detail</span></div>
+        <div class="lens-dock-wrap"><span class="dock-heading">LOOK THROUGH</span><div class="lens-dock" role="toolbar" aria-label="Cross-layer perspectives"><button class="lens-button is-active" data-lens="-1" aria-label="All perspectives" aria-pressed="true" data-title="The whole system"><Icon name="layers" size={18} /></button><span class="dock-divider"></span>{aspects.map((aspect, i) => <button class="lens-button" data-lens={i} aria-label={aspect.name} aria-pressed="false" data-title={aspect.name}><Icon name={lensIcons[i]} size={18} /></button>)}</div><span class="dock-readout" id="dock-readout">One system. Five perspectives.</span></div>
+        <span class="interaction-hint">1–6 select · Space pauses</span>
+      </div>
+      <span class="model-footnote">Responsibility is vertical. Data follows its own route.</span>
+      <div id="part-readout" class="part-readout" hidden></div>
+      <div id="proxy-caption" class="tier-caption" aria-hidden="true"><span>PUBLIC PROXIES</span><span>ORIGIN / SOURCE SITE</span></div>
+      <span id="scene-announcement" class="sr-only" role="status"></span>
+    </main>
+    <script>import '../scripts/world';</script>
+  </body>
+</html>

@@ -1,0 +1,96 @@
+---
+title: Model and terminology
+description: How to read the responsibility stack, its cross-layer contracts and its conceptual limits.
+---
+
+import { layers, aspects } from '../../../data/architecture';
+import { aspectFlows, endpointName } from '../../../data/aspect-flows';
+
+## How to read this model
+
+The atlas is a proposed decomposition into **responsibility layers**. Edge and CDN form the upper public proxy tier. The Gateway is the entrance to the origin, or source site, above Experience, Business Logic and Runtime. The source site includes the application responsibilities behind that entrance.
+
+Vertical position expresses a hierarchy of responsibilities. Horizontal composition expresses peers: core and plugin pieces, adapters and service collaborators. A door opens on its own horizontal hinge; that local motion does not decide the layout of the entire system. The jigsaw represents a domain core with extension contracts. Plugin boundaries and Domain-Driven Design bounded contexts need not coincide; domain invariants remain explicitly owned.
+
+**Actions do not always go down, and data does not always go up.** A request and reply follow a caller relationship. Configuration travels from its authority to its consumers. Telemetry leaves through export paths. Events, callbacks, streams and approvals can cross these directions. The arrows in each example describe its route. Runtime represents execution and persistence, not another universal network hop.
+
+Drag to turn, scroll to move closer, and hover or focus an object to discover its name. Selecting it automatically demonstrates its role. The phase and result appear beside the object; there is no nested inspector. Choose a perspective to follow an example entity with changing fields, explicit routes and pause/step controls. Selecting a participating layer moves directly to its example operation. The single pause control freezes the entity, the mechanism and the changing fields together. Number keys 1–6 select objects, arrow keys step through layers or story phases, Space pauses, and Escape returns to the whole. A symbol view preserves access without WebGL. Reduced motion uses completed still demonstrations with manual story stepping. Layer and perspective choices are encoded in the URL.
+
+## What the objects demonstrate
+
+- **Edge:** the shield checks an incoming request and deflects an invalid sibling before admitting normalized traffic.
+- **CDN:** a keyed document drawer yields a separate reply copy. The stored public variant remains in place, and the origin stays idle on this illustrated hit.
+- **Gateway:** an actor credential reaches the reader, the latch releases, the door opens, and verified context crosses the origin threshold. Resource authorization remains with its owner.
+- **Experience:** bounded fragments expose their seats and settle inside one document owner, with a coherent desktop and phone surface.
+- **Business logic:** extension pieces join matching contracts while the domain core stays fixed. A result follows the joined composition; the core retains its invariants.
+- **Runtime:** a work item reaches compute, execution completes, and the resulting record seats in a separate durable store.
+
+Every local readout comes from the same pose that moves the parts. Aspect fields change at the depicted operation's result beat; a persistence snapshot stays pending until the record reaches its storage contact. The entity faces display the same illustrative values as the concise readout. Invisible routes have no floating arrow or target to stand in for a real endpoint.
+
+Each example operation names its input and output records. A page revision, approval certificate and audit receipt have different identities and explicit references. A trace owns related spans; each span keeps its own identifier and parent. A membership links an actor to a tenant, while a page record remains owned by that tenant. Discovery records describe service addresses; a typed request and reply are separate messages. These are illustrative entity relationships, not a production storage schema.
+
+Reads never imply a write: the tenant lookup and `GetPage` keep the stored record unchanged. Only the publication commit depicts a new revision and durable audit evidence. Span emitters export independently, and the collector correlates their records; the narrative sequence does not impose a shared clock on telemetry and the user response.
+
+## Five example entities
+
+These are deterministic teaching fixtures, not production traces or a deployed topology. Each story intentionally selects its participating boundaries. The three visible fields are snapshots of relevant context, not a complete protocol payload. Short trace and span identifiers are display aliases.
+
+{aspectFlows.map(flow => <section>
+  <h3>{flow.entity}</h3>
+  <p>{flow.caption}</p>
+  <ol>{flow.steps.map(step => <li><strong>{step.title}.</strong> {step.route.map(endpointName).join(' → ')}. {step.note}</li>)}</ol>
+</section>)}
+
+The observability illustration shows runtime as an export agent collecting the example spans; real services can export independently. ZooKeeper registration and discovery are one possible service-discovery design. They are shown separately from the direct gRPC call; the model does not claim an automatic integration between the two products.
+
+## Responsibility layers
+
+{layers.map(layer => <section aria-labelledby={layer.id}>
+  <h3 id={layer.id}>{layer.name}</h3>
+  <p>{layer.description}</p>
+  <p><strong>Building blocks:</strong> {layer.components.join(' · ')}</p>
+  <p><strong>Input:</strong> {layer.input}<br /><strong>Output:</strong> {layer.output}</p>
+  <p><strong>Boundary:</strong> {layer.rule}</p>
+</section>)}
+
+## The five lenses
+
+{aspects.map((aspect, i) => <section aria-labelledby={aspect.id}>
+  <h3 id={aspect.id}>{aspect.name}</h3>
+  <p><strong>{aspect.kind}.</strong> {aspect.summary}</p>
+  <p>{aspect.contract}</p>
+  <table><thead><tr><th scope="col">Layer</th><th scope="col">Local obligation</th></tr></thead><tbody>{layers.map(layer => <tr><th scope="row">{layer.name}</th><td>{layer.contracts[i]}</td></tr>)}</tbody></table>
+</section>)}
+
+### Is SaaS tenancy an aspect?
+
+Tenancy is primarily an **isolation and ownership context**, with product and operational consequences: tenant membership, quotas, data residency, storage partitioning and operator access. It is visualized as a lens because all layers participate in it. Its authoritative identity and invariants need explicit owners.
+
+### Is RPC/SOA an aspect?
+
+RPC/SOA is more usefully called an **integration plane**. It spans service contracts, transport, discovery and caller context. ZooKeeper provides distributed coordination; applications may use it for discovery. gRPC provides remote service calls. Drawing them together does not establish a built-in integration or put ZooKeeper on the request path. Public browsers should call an appropriate public HTTP API or BFF rather than discover internal workloads.
+
+### Permission, approval and audit
+
+These are connected but distinct obligations. Authentication establishes identity. Authorization decides whether an action is allowed. Approval is a workflow obligation tied to an exact action and resource revision. Audit records the resulting evidence. UI visibility is not resource authorization.
+
+### i18n and l10n
+
+Internationalization provides the capability to support languages and regions. Localization supplies language- and region-specific content and behavior. Content locale, UI locale, tenant identity and physical data residency are distinct inputs.
+
+## Illustrative journeys
+
+- **Public page:** Edge → CDN → Gateway → Experience is an illustrative miss path. A hit can terminate at the CDN; an origin render may need business services. Runtime hosts the participating workloads.
+- **Protected action:** Edge → CDN → Gateway → Experience → Business Logic → Runtime illustrates entry identity and service-side enforcement. Runtime here represents execution and persistence, rather than a universal next HTTP hop.
+
+These journeys teach boundaries. They are not traces captured from production.
+
+## Sources
+
+The six-layer layout and lens classifications are a design interpretation of the requested model. Existing repository design drafts and the FCMS design conversation provide context; they do not establish deployment status.
+
+- [OpenID Connect Core](https://openid.net/specs/openid-connect-core-1_0.html): identity on top of OAuth 2.0 and validation of authentication responses.
+- [gRPC introduction](https://grpc.io/docs/what-is-grpc/introduction/): service definitions and remote calls.
+- [Apache ZooKeeper overview](https://zookeeper.apache.org/doc/current/zookeeperOver.html): coordination primitives and distributed application responsibilities.
+- [Astro islands](https://docs.astro.build/en/concepts/islands/): selective interactive islands and server rendering boundaries.
+- [OpenTelemetry context propagation](https://opentelemetry.io/docs/concepts/context-propagation/): correlating work across service boundaries.
