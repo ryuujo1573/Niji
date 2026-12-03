@@ -1,0 +1,44 @@
+{
+  "name": "monozako-root",
+  "private": true,
+  "workspaces": {
+    "packages": [
+      "website",
+      "traits/*",
+      "shared/*",
+      "services/*",
+      "services/renderers/*",
+      "apps/*"
+    ]
+  },
+  "scripts": {
+    "website": "bun --filter ./website --sequential build preview",
+    "website.dev": "bun --filter ./website dev",
+    "check": "tsc --noEmit",
+    "test": "bun test traits shared services apps tooling",
+    "enterprise:build": "bun tooling/build/index.ts",
+    "enterprise:dev": "bun tooling/local/index.ts",
+    "enterprise:plan": "bun run enterprise:build && bun deploy/enterprise/run.ts plan",
+    "enterprise:deploy": "bun run enterprise:build && bun deploy/enterprise/run.ts deploy",
+    "enterprise:journey": "bun tooling/validation/journey.ts"
+  },
+  "keywords": [],
+  "author": "Xinwei Zhang <me@zako.tv>",
+  "license": "BSD 3-Clause License",
+  "devEngines": {
+  },
+  "type": "module",
+  "packageManager": "bun@1.4.3",
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261015.1",
+    "@effect/platform-node": "4.0.5",
+    "@types/bun": "1.3.10",
+    "@types/nunjucks": "3.2.6",
+    "alchemy": "2.0.0-beta.83",
+    "axe-core": "4.14.0",
+    "effect": "4.0.5",
+    "nunjucks": "3.2.4",
+    "typescript": "5.9.3",
+    "wrangler": "4.151.0"
+  }
+}
