@@ -1,0 +1,649 @@
+{
+  "passed": true,
+  "verifiedAt": "2026-10-19T09:34:17.916Z",
+  "url": "https://zako.tv/pub/",
+  "sourceBefore": "e828fe877580ca9ac18ab864e5a384faa6dd66900909f3ab682bf928403f7352",
+  "sourceAfter": "5e0e4d95b3acaac206bd643ddedfd0db3429c3b1cc141fd8830ee3df14cc989a",
+  "configurationDigest": "f2e37ff74e7f9007ea76d8b7c735841ccce2b5ef85b7d44bf913622e02c6a882",
+  "priorRecoveryVersion": "526285cb-5a7c-435e-b112-cc40fcc9cb00",
+  "routes": [
+    {
+      "id": "6e5d82a521c64029bb57be5595201cd6",
+      "pattern": "zako.tv/api-explorer*",
+      "script": "api-explorer",
+      "request_limit_fail_open": false
+    },
+    {
+      "id": "7d9521128f404e4a94bf59645833637b",
+      "pattern": "zako.tv/pub",
+      "script": "pub-enterprise",
+      "request_limit_fail_open": false
+    },
+    {
+      "id": "5ee2d070d5b64baca11b772288935190",
+      "pattern": "zako.tv/pub/*",
+      "script": "pub-enterprise",
+      "request_limit_fail_open": false
+    }
+  ],
+  "existingRoutesUnchanged": true,
+  "apexDNSMetadataUnchanged": true,
+  "redirectStatus": 308,
+  "httpRedirectStatus": 308,
+  "queryStatus": 200,
+  "registrationReferrerPolicy": "no-referrer",
+  "pages": [
+    {
+      "path": "/sites/alpha/en",
+      "rootBytesUnchanged": true,
+      "rootEtagUnchanged": true,
+      "rootConditionalStatus": 304,
+      "mountedStatus": 200,
+      "mountedConditionalStatus": 304,
+      "rootTagOnMountStatus": 200,
+      "mountedHeadStatus": 200,
+      "archivedProvenanceUnchanged": true,
+      "assets": 4
+    },
+    {
+      "path": "/sites/alpha/zh-CN",
+      "rootBytesUnchanged": true,
+      "rootEtagUnchanged": true,
+      "rootConditionalStatus": 304,
+      "mountedStatus": 200,
+      "mountedConditionalStatus": 304,
+      "rootTagOnMountStatus": 200,
+      "mountedHeadStatus": 200,
+      "archivedProvenanceUnchanged": true,
+      "assets": 4
+    },
+    {
+      "path": "/sites/alpha/ja",
+      "rootBytesUnchanged": true,
+      "rootEtagUnchanged": true,
+      "rootConditionalStatus": 304,
+      "mountedStatus": 200,
+      "mountedConditionalStatus": 304,
+      "rootTagOnMountStatus": 200,
+      "mountedHeadStatus": 200,
+      "archivedProvenanceUnchanged": true,
+      "assets": 4
+    },
+    {
+      "path": "/sites/beta/en",
+      "rootBytesUnchanged": true,
+      "rootEtagUnchanged": true,
+      "rootConditionalStatus": 304,
+      "mountedStatus": 200,
+      "mountedConditionalStatus": 304,
+      "rootTagOnMountStatus": 200,
+      "mountedHeadStatus": 200,
+      "archivedProvenanceUnchanged": true,
+      "assets": 4
+    },
+    {
+      "path": "/sites/beta/zh-CN",
+      "rootBytesUnchanged": true,
+      "rootEtagUnchanged": true,
+      "rootConditionalStatus": 304,
+      "mountedStatus": 200,
+      "mountedConditionalStatus": 304,
+      "rootTagOnMountStatus": 200,
+      "mountedHeadStatus": 200,
+      "archivedProvenanceUnchanged": true,
+      "assets": 4
+    },
+    {
+      "path": "/sites/beta/ja",
+      "rootBytesUnchanged": true,
+      "rootEtagUnchanged": true,
+      "rootConditionalStatus": 304,
+      "mountedStatus": 200,
+      "mountedConditionalStatus": 304,
+      "rootTagOnMountStatus": 200,
+      "mountedHeadStatus": 200,
+      "archivedProvenanceUnchanged": true,
+      "assets": 4
+    }
+  ],
+  "distinctArchivedAssetsVerified": 8,
+  "realInvitation": {
+    "id": "e027da17-b99b-4ff7-9160-e2df06ba71de",
+    "unchanged": true,
+    "acceptedAt": null,
+    "revokedAt": null,
+    "expiresAt": "2026-10-21T08:50:19.798Z"
+  },
+  "tenantSpans": [
+    {
+      "tenant_id": "_system",
+      "method": "GET",
+      "path": "/pub/",
+      "status": 200,
+      "count": 3
+    },
+    {
+      "tenant_id": "_system",
+      "method": "GET",
+      "path": "/pub/",
+      "status": 308,
+      "count": 1
+    },
+    {
+      "tenant_id": "_system",
+      "method": "GET",
+      "path": "/pub/api/health",
+      "status": 200,
+      "count": 7
+    },
+    {
+      "tenant_id": "_system",
+      "method": "GET",
+      "path": "/pub/api/invitations",
+      "status": 200,
+      "count": 10
+    },
+    {
+      "tenant_id": "_system",
+      "method": "GET",
+      "path": "/pub/api/passkeys",
+      "status": 200,
+      "count": 16
+    },
+    {
+      "tenant_id": "_system",
+      "method": "GET",
+      "path": "/pub/api/session",
+      "status": 200,
+      "count": 30
+    },
+    {
+      "tenant_id": "_system",
+      "method": "GET",
+      "path": "/pub/published/alpha/assets/35ad132fa56dd687a2b0d5bef96e97ed11433af98670158f5e13a92da80f4a85/favicon.svg",
+      "status": 200,
+      "count": 3
+    },
+    {
+      "tenant_id": "_system",
+      "method": "GET",
+      "path": "/pub/published/alpha/assets/47ce643c5095bbf7db706ed019e77d1de645ff2b67324f82944722ddb8ee672e/style.css",
+      "status": 200,
+      "count": 3
+    },
+    {
+      "tenant_id": "_system",
+      "method": "GET",
+      "path": "/pub/published/alpha/assets/85661550ed97b5f91ee74e46d08e7b71ec025ffc3af0a667ba9141878a64d4cd/theme.css",
+      "status": 200,
+      "count": 3
+    },
+    {
+      "tenant_id": "_system",
+      "method": "GET",
+      "path": "/pub/published/alpha/assets/b5052f05b7a7232b32141c7686b22f3130a9da4b80460dd0058afda83166ad54/composer.js",
+      "status": 200,
+      "count": 3
+    },
+    {
+      "tenant_id": "_system",
+      "method": "GET",
+      "path": "/pub/published/beta/assets/35ad132fa56dd687a2b0d5bef96e97ed11433af98670158f5e13a92da80f4a85/favicon.svg",
+      "status": 200,
+      "count": 1
+    },
+    {
+      "tenant_id": "_system",
+      "method": "GET",
+      "path": "/pub/published/beta/assets/47ce643c5095bbf7db706ed019e77d1de645ff2b67324f82944722ddb8ee672e/style.css",
+      "status": 200,
+      "count": 1
+    },
+    {
+      "tenant_id": "_system",
+      "method": "GET",
+      "path": "/pub/published/beta/assets/8566e7244c020021eb91af9c278db014af8676cb8e43b2937f038827de80635a/theme.css",
+      "status": 200,
+      "count": 1
+    },
+    {
+      "tenant_id": "_system",
+      "method": "GET",
+      "path": "/pub/published/beta/assets/b5052f05b7a7232b32141c7686b22f3130a9da4b80460dd0058afda83166ad54/composer.js",
+      "status": 200,
+      "count": 1
+    },
+    {
+      "tenant_id": "_system",
+      "method": "GET",
+      "path": "/pub/register",
+      "status": 200,
+      "count": 5
+    },
+    {
+      "tenant_id": "_system",
+      "method": "HEAD",
+      "path": "/pub/published/alpha/assets/35ad132fa56dd687a2b0d5bef96e97ed11433af98670158f5e13a92da80f4a85/favicon.svg",
+      "status": 200,
+      "count": 1
+    },
+    {
+      "tenant_id": "_system",
+      "method": "HEAD",
+      "path": "/pub/published/alpha/assets/47ce643c5095bbf7db706ed019e77d1de645ff2b67324f82944722ddb8ee672e/style.css",
+      "status": 200,
+      "count": 1
+    },
+    {
+      "tenant_id": "_system",
+      "method": "HEAD",
+      "path": "/pub/published/alpha/assets/85661550ed97b5f91ee74e46d08e7b71ec025ffc3af0a667ba9141878a64d4cd/theme.css",
+      "status": 200,
+      "count": 1
+    },
+    {
+      "tenant_id": "_system",
+      "method": "HEAD",
+      "path": "/pub/published/alpha/assets/b5052f05b7a7232b32141c7686b22f3130a9da4b80460dd0058afda83166ad54/composer.js",
+      "status": 200,
+      "count": 1
+    },
+    {
+      "tenant_id": "_system",
+      "method": "POST",
+      "path": "/pub/api/invitations",
+      "status": 201,
+      "count": 2
+    },
+    {
+      "tenant_id": "_system",
+      "method": "POST",
+      "path": "/pub/api/invitations",
+      "status": 403,
+      "count": 2
+    },
+    {
+      "tenant_id": "_system",
+      "method": "POST",
+      "path": "/pub/api/login",
+      "status": 200,
+      "count": 4
+    },
+    {
+      "tenant_id": "_system",
+      "method": "POST",
+      "path": "/pub/api/logout",
+      "status": 200,
+      "count": 8
+    },
+    {
+      "tenant_id": "_system",
+      "method": "POST",
+      "path": "/pub/api/passkeys/authentication/options",
+      "status": 200,
+      "count": 4
+    },
+    {
+      "tenant_id": "_system",
+      "method": "POST",
+      "path": "/pub/api/passkeys/authentication/options",
+      "status": 403,
+      "count": 2
+    },
+    {
+      "tenant_id": "_system",
+      "method": "POST",
+      "path": "/pub/api/passkeys/authentication/verify",
+      "status": 200,
+      "count": 2
+    },
+    {
+      "tenant_id": "_system",
+      "method": "POST",
+      "path": "/pub/api/passkeys/authentication/verify",
+      "status": 401,
+      "count": 2
+    },
+    {
+      "tenant_id": "_system",
+      "method": "POST",
+      "path": "/pub/api/passkeys/registration/options",
+      "status": 200,
+      "count": 2
+    },
+    {
+      "tenant_id": "_system",
+      "method": "POST",
+      "path": "/pub/api/passkeys/registration/options",
+      "status": 401,
+      "count": 2
+    },
+    {
+      "tenant_id": "_system",
+      "method": "POST",
+      "path": "/pub/api/passkeys/registration/verify",
+      "status": 201,
+      "count": 2
+    },
+    {
+      "tenant_id": "_system",
+      "method": "POST",
+      "path": "/pub/api/registration/inspect",
+      "status": 200,
+      "count": 4
+    },
+    {
+      "tenant_id": "_system",
+      "method": "POST",
+      "path": "/pub/api/registration/resume",
+      "status": 200,
+      "count": 2
+    },
+    {
+      "tenant_id": "_system",
+      "method": "POST",
+      "path": "/pub/api/registration/resume",
+      "status": 410,
+      "count": 2
+    },
+    {
+      "tenant_id": "_system",
+      "method": "POST",
+      "path": "/pub/api/registration/verify",
+      "status": 201,
+      "count": 2
+    },
+    {
+      "tenant_id": "_system",
+      "method": "POST",
+      "path": "/pub/api/registration/verify",
+      "status": 400,
+      "count": 2
+    },
+    {
+      "tenant_id": "_system",
+      "method": "POST",
+      "path": "/pub/api/registration/verify",
+      "status": 410,
+      "count": 4
+    },
+    {
+      "tenant_id": "alpha",
+      "method": "GET",
+      "path": "/pub/api/t/alpha/agents",
+      "status": 200,
+      "count": 16
+    },
+    {
+      "tenant_id": "alpha",
+      "method": "GET",
+      "path": "/pub/api/t/alpha/audit",
+      "status": 200,
+      "count": 2
+    },
+    {
+      "tenant_id": "alpha",
+      "method": "GET",
+      "path": "/pub/api/t/alpha/cells",
+      "status": 200,
+      "count": 16
+    },
+    {
+      "tenant_id": "alpha",
+      "method": "GET",
+      "path": "/pub/api/t/alpha/compositions",
+      "status": 200,
+      "count": 16
+    },
+    {
+      "tenant_id": "alpha",
+      "method": "GET",
+      "path": "/pub/api/t/alpha/publication",
+      "status": 200,
+      "count": 16
+    },
+    {
+      "tenant_id": "alpha",
+      "method": "GET",
+      "path": "/pub/api/t/alpha/releases",
+      "status": 200,
+      "count": 16
+    },
+    {
+      "tenant_id": "alpha",
+      "method": "GET",
+      "path": "/pub/api/t/alpha/snapshots",
+      "status": 200,
+      "count": 16
+    },
+    {
+      "tenant_id": "alpha",
+      "method": "GET",
+      "path": "/pub/preview/alpha/83379e6c16e79824def63c2e80a4adc8df3291b3591c7594847953de5089509f/en",
+      "status": 200,
+      "count": 1
+    },
+    {
+      "tenant_id": "alpha",
+      "method": "GET",
+      "path": "/pub/preview/alpha/a47c9805442de3a559cc3e0e980239622e5816d5cd950db9e57921c694472720/en",
+      "status": 200,
+      "count": 1
+    },
+    {
+      "tenant_id": "alpha",
+      "method": "GET",
+      "path": "/pub/preview/alpha/b6e2b8becdedabfb65a1a0c2fc55abdce94065fcd9b83f1e7f526e6355e9fc97/en",
+      "status": 200,
+      "count": 1
+    },
+    {
+      "tenant_id": "alpha",
+      "method": "GET",
+      "path": "/pub/sites/alpha/en",
+      "status": 200,
+      "count": 5
+    },
+    {
+      "tenant_id": "alpha",
+      "method": "GET",
+      "path": "/pub/sites/alpha/en",
+      "status": 304,
+      "count": 1
+    },
+    {
+      "tenant_id": "alpha",
+      "method": "GET",
+      "path": "/pub/sites/alpha/ja",
+      "status": 200,
+      "count": 2
+    },
+    {
+      "tenant_id": "alpha",
+      "method": "GET",
+      "path": "/pub/sites/alpha/ja",
+      "status": 304,
+      "count": 1
+    },
+    {
+      "tenant_id": "alpha",
+      "method": "GET",
+      "path": "/pub/sites/alpha/zh-CN",
+      "status": 200,
+      "count": 3
+    },
+    {
+      "tenant_id": "alpha",
+      "method": "GET",
+      "path": "/pub/sites/alpha/zh-CN",
+      "status": 304,
+      "count": 1
+    },
+    {
+      "tenant_id": "alpha",
+      "method": "HEAD",
+      "path": "/pub/sites/alpha/en",
+      "status": 200,
+      "count": 1
+    },
+    {
+      "tenant_id": "alpha",
+      "method": "HEAD",
+      "path": "/pub/sites/alpha/ja",
+      "status": 200,
+      "count": 1
+    },
+    {
+      "tenant_id": "alpha",
+      "method": "HEAD",
+      "path": "/pub/sites/alpha/zh-CN",
+      "status": 200,
+      "count": 1
+    },
+    {
+      "tenant_id": "alpha",
+      "method": "PATCH",
+      "path": "/pub/api/t/alpha/cells/92d65690-8d1a-4939-afb6-4fca49bb8f8b",
+      "status": 200,
+      "count": 1
+    },
+    {
+      "tenant_id": "alpha",
+      "method": "PATCH",
+      "path": "/pub/api/t/alpha/cells/a5659bb0-8ed2-492f-81f2-4975539ec0cd",
+      "status": 200,
+      "count": 1
+    },
+    {
+      "tenant_id": "alpha",
+      "method": "POST",
+      "path": "/pub/api/t/alpha/cells",
+      "status": 201,
+      "count": 2
+    },
+    {
+      "tenant_id": "alpha",
+      "method": "POST",
+      "path": "/pub/api/t/alpha/cells/92d65690-8d1a-4939-afb6-4fca49bb8f8b/releases",
+      "status": 201,
+      "count": 1
+    },
+    {
+      "tenant_id": "alpha",
+      "method": "POST",
+      "path": "/pub/api/t/alpha/cells/a5659bb0-8ed2-492f-81f2-4975539ec0cd/releases",
+      "status": 201,
+      "count": 1
+    },
+    {
+      "tenant_id": "alpha",
+      "method": "POST",
+      "path": "/pub/api/t/alpha/compositions",
+      "status": 201,
+      "count": 2
+    },
+    {
+      "tenant_id": "alpha",
+      "method": "POST",
+      "path": "/pub/api/t/alpha/compositions/48df89e5-0b59-4f9f-9aae-611c3a96f8ee/compile",
+      "status": 201,
+      "count": 1
+    },
+    {
+      "tenant_id": "alpha",
+      "method": "POST",
+      "path": "/pub/api/t/alpha/compositions/cf7f000f-86d9-4747-b6df-7867319e8c7f/compile",
+      "status": 201,
+      "count": 1
+    },
+    {
+      "tenant_id": "beta",
+      "method": "GET",
+      "path": "/pub/api/t/beta/audit",
+      "status": 200,
+      "count": 2
+    },
+    {
+      "tenant_id": "beta",
+      "method": "GET",
+      "path": "/pub/api/t/beta/cells",
+      "status": 403,
+      "count": 2
+    },
+    {
+      "tenant_id": "beta",
+      "method": "GET",
+      "path": "/pub/sites/beta/en",
+      "status": 200,
+      "count": 2
+    },
+    {
+      "tenant_id": "beta",
+      "method": "GET",
+      "path": "/pub/sites/beta/en",
+      "status": 304,
+      "count": 1
+    },
+    {
+      "tenant_id": "beta",
+      "method": "GET",
+      "path": "/pub/sites/beta/ja",
+      "status": 200,
+      "count": 2
+    },
+    {
+      "tenant_id": "beta",
+      "method": "GET",
+      "path": "/pub/sites/beta/ja",
+      "status": 304,
+      "count": 1
+    },
+    {
+      "tenant_id": "beta",
+      "method": "GET",
+      "path": "/pub/sites/beta/zh-CN",
+      "status": 200,
+      "count": 2
+    },
+    {
+      "tenant_id": "beta",
+      "method": "GET",
+      "path": "/pub/sites/beta/zh-CN",
+      "status": 304,
+      "count": 1
+    },
+    {
+      "tenant_id": "beta",
+      "method": "HEAD",
+      "path": "/pub/sites/beta/en",
+      "status": 200,
+      "count": 1
+    },
+    {
+      "tenant_id": "beta",
+      "method": "HEAD",
+      "path": "/pub/sites/beta/ja",
+      "status": 200,
+      "count": 1
+    },
+    {
+      "tenant_id": "beta",
+      "method": "HEAD",
+      "path": "/pub/sites/beta/zh-CN",
+      "status": 200,
+      "count": 1
+    }
+  ],
+  "denialAudit": [
+    {
+      "tenant_id": "beta",
+      "action": "request.denied",
+      "outcome": "denied",
+      "count": 2
+    }
+  ],
+  "apiExplorer": {
+    "status": 200,
+    "title": "API documentation tool with automatic changelogs | API Explorer"
+  }
+}

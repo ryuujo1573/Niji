@@ -1,0 +1,32 @@
+{
+  "status": "provider-accepted",
+  "provider": "cloudflare",
+  "recipient": "me@zako.tv",
+  "sender": "invites@zako.tv",
+  "subject": "Your FCMS Enterprise Studio invitation",
+  "invitationId": "e027da17-b99b-4ff7-9160-e2df06ba71de",
+  "messageId": "<3BATc2tnZqQr2AWEgLcEj1m0Yw0dqIzlbTgZ@zako.tv>",
+  "sentAt": "2026-10-19T08:50:23.094Z",
+  "expiresAt": "2026-10-21T08:50:19.798Z",
+  "memberships": [
+    {
+      "tenantId": "alpha",
+      "roles": [
+        "admin"
+      ]
+    },
+    {
+      "tenantId": "beta",
+      "roles": [
+        "admin"
+      ]
+    }
+  ],
+  "emailVerification": "pending-recipient",
+  "acceptedAt": null,
+  "invitationUnconsumed": true,
+  "traceId": "6be1bf680926420aa2587b110b495fbc",
+  "reusedExistingInvitation": false,
+  "sourceDigest": "e828fe877580ca9ac18ab864e5a384faa6dd66900909f3ab682bf928403f7352",
+  "verifiedAt": "2026-10-19T08:50:24.318Z"
+}

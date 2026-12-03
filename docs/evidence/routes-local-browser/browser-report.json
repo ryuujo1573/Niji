@@ -1,0 +1,630 @@
+{
+  "passed": true,
+  "baseURL": "http://localhost:8787/pub/",
+  "verifiedAt": "2026-10-19T09:27:18.731Z",
+  "health": {
+    "status": "ready",
+    "distribution": "enterprise",
+    "version": "0.1.0",
+    "renderers": [
+      "astro",
+      "nunjucks"
+    ],
+    "features": {
+      "agents": true,
+      "approvals": true,
+      "audit": true
+    },
+    "composition": {
+      "schemaVersion": 1,
+      "components": [
+        {
+          "id": "mail.cloudflare",
+          "version": "0.1.0",
+          "packageName": "@zako.tv/mail",
+          "entrypoint": "services/mail/index.ts",
+          "execution": "server",
+          "provides": [
+            {
+              "id": "mail",
+              "version": 1
+            }
+          ],
+          "requires": [],
+          "domains": [
+            "接入",
+            "运行"
+          ],
+          "aspects": [
+            "可观测性"
+          ]
+        },
+        {
+          "id": "security.rbac",
+          "version": "0.1.0",
+          "packageName": "@zako.tv/security",
+          "entrypoint": "shared/security/index.ts",
+          "execution": "server",
+          "provides": [
+            {
+              "id": "identity.policy",
+              "version": 1
+            }
+          ],
+          "requires": [],
+          "domains": [
+            "权限元"
+          ],
+          "aspects": [
+            "权限及审计",
+            "多租户"
+          ]
+        },
+        {
+          "id": "store.d1",
+          "version": "0.1.0",
+          "packageName": "@zako.tv/persistence",
+          "entrypoint": "services/persistence/index.ts",
+          "execution": "server",
+          "provides": [
+            {
+              "id": "store",
+              "version": 1
+            }
+          ],
+          "requires": [],
+          "domains": [
+            "运行"
+          ],
+          "aspects": [
+            "多租户",
+            "权限及审计"
+          ]
+        },
+        {
+          "id": "access.local",
+          "version": "0.1.0",
+          "packageName": "@zako.tv/access",
+          "entrypoint": "services/access/index.ts",
+          "execution": "server",
+          "provides": [
+            {
+              "id": "identity.access",
+              "version": 1
+            }
+          ],
+          "requires": [
+            {
+              "id": "store",
+              "version": 1
+            },
+            {
+              "id": "identity.policy",
+              "version": 1
+            },
+            {
+              "id": "mail",
+              "version": 1
+            }
+          ],
+          "domains": [
+            "接入"
+          ],
+          "aspects": [
+            "权限及审计",
+            "多租户",
+            "可观测性"
+          ]
+        },
+        {
+          "id": "artifacts.r2",
+          "version": "0.1.0",
+          "packageName": "@zako.tv/persistence",
+          "entrypoint": "services/persistence/index.ts",
+          "execution": "server",
+          "provides": [
+            {
+              "id": "artifacts",
+              "version": 1
+            }
+          ],
+          "requires": [],
+          "domains": [
+            "运行"
+          ],
+          "aspects": [
+            "多租户"
+          ]
+        },
+        {
+          "id": "compiler.frontend",
+          "version": "0.1.0",
+          "packageName": "@zako.tv/composition",
+          "entrypoint": "shared/composition/index.ts",
+          "execution": "server",
+          "provides": [
+            {
+              "id": "compiler",
+              "version": 1
+            }
+          ],
+          "requires": [],
+          "domains": [
+            "业务"
+          ],
+          "aspects": [
+            "国际化/本土化",
+            "多租户"
+          ]
+        },
+        {
+          "id": "browser.cells",
+          "version": "0.1.0",
+          "packageName": "@zako.tv/browser",
+          "entrypoint": "services/browser/composer.ts",
+          "execution": "browser",
+          "provides": [
+            {
+              "id": "browser.cells",
+              "version": 1
+            }
+          ],
+          "requires": [],
+          "domains": [
+            "体验"
+          ],
+          "aspects": [
+            "a11y可用性"
+          ]
+        },
+        {
+          "id": "renderer.astro",
+          "version": "0.1.0",
+          "packageName": "@zako.tv/astro",
+          "entrypoint": "services/renderers/astro/index.ts",
+          "execution": "server",
+          "provides": [
+            {
+              "id": "renderer.astro",
+              "version": 1
+            }
+          ],
+          "requires": [],
+          "domains": [
+            "体验"
+          ],
+          "aspects": [
+            "国际化/本土化",
+            "a11y可用性"
+          ]
+        },
+        {
+          "id": "renderer.nunjucks",
+          "version": "0.1.0",
+          "packageName": "@zako.tv/nunjucks",
+          "entrypoint": "services/renderers/nunjucks/index.ts",
+          "execution": "server",
+          "provides": [
+            {
+              "id": "renderer.nunjucks",
+              "version": 1
+            }
+          ],
+          "requires": [],
+          "domains": [
+            "体验"
+          ],
+          "aspects": [
+            "国际化/本土化",
+            "a11y可用性"
+          ]
+        },
+        {
+          "id": "rendering.snapshot",
+          "version": "0.1.0",
+          "packageName": "@zako.tv/rendering",
+          "entrypoint": "services/rendering/index.ts",
+          "execution": "server",
+          "provides": [
+            {
+              "id": "rendered-pages",
+              "version": 1
+            }
+          ],
+          "requires": [
+            {
+              "id": "artifacts",
+              "version": 1
+            },
+            {
+              "id": "renderer.astro",
+              "version": 1
+            },
+            {
+              "id": "renderer.nunjucks",
+              "version": 1
+            },
+            {
+              "id": "browser.cells",
+              "version": 1
+            }
+          ],
+          "domains": [
+            "体验",
+            "运行"
+          ],
+          "aspects": [
+            "国际化/本土化",
+            "多租户"
+          ]
+        },
+        {
+          "id": "management.default",
+          "version": "0.1.0",
+          "packageName": "@zako.tv/management",
+          "entrypoint": "services/management/index.ts",
+          "execution": "server",
+          "provides": [
+            {
+              "id": "management",
+              "version": 1
+            }
+          ],
+          "requires": [
+            {
+              "id": "store",
+              "version": 1
+            },
+            {
+              "id": "artifacts",
+              "version": 1
+            },
+            {
+              "id": "compiler",
+              "version": 1
+            },
+            {
+              "id": "identity.policy",
+              "version": 1
+            },
+            {
+              "id": "rendered-pages",
+              "version": 1
+            }
+          ],
+          "domains": [
+            "业务"
+          ],
+          "aspects": [
+            "国际化/本土化",
+            "权限及审计",
+            "多租户",
+            "可观测性"
+          ]
+        },
+        {
+          "id": "model.workers-ai",
+          "version": "0.1.0",
+          "packageName": "@zako.tv/inference",
+          "entrypoint": "services/inference/index.ts",
+          "execution": "server",
+          "provides": [
+            {
+              "id": "model",
+              "version": 1
+            }
+          ],
+          "requires": [],
+          "domains": [
+            "智能"
+          ],
+          "aspects": [
+            "可观测性"
+          ]
+        },
+        {
+          "id": "agents.default",
+          "version": "0.1.0",
+          "packageName": "@zako.tv/agents",
+          "entrypoint": "services/agents/index.ts",
+          "execution": "server",
+          "provides": [
+            {
+              "id": "agents",
+              "version": 1
+            }
+          ],
+          "requires": [
+            {
+              "id": "store",
+              "version": 1
+            },
+            {
+              "id": "management",
+              "version": 1
+            },
+            {
+              "id": "model",
+              "version": 1
+            },
+            {
+              "id": "identity.policy",
+              "version": 1
+            }
+          ],
+          "domains": [
+            "智能"
+          ],
+          "aspects": [
+            "权限及审计",
+            "多租户",
+            "可观测性"
+          ]
+        },
+        {
+          "id": "rpc.http",
+          "version": "0.1.0",
+          "packageName": "@zako.tv/http",
+          "entrypoint": "services/http/index.ts",
+          "execution": "browser",
+          "provides": [
+            {
+              "id": "rpc.client",
+              "version": 1
+            }
+          ],
+          "requires": [],
+          "domains": [
+            "分布式RPC",
+            "接入"
+          ],
+          "aspects": [
+            "可观测性"
+          ]
+        },
+        {
+          "id": "studio.default",
+          "version": "0.1.0",
+          "packageName": "@zako.tv/studio",
+          "entrypoint": "apps/studio/index.ts",
+          "execution": "server",
+          "provides": [
+            {
+              "id": "studio",
+              "version": 1
+            }
+          ],
+          "requires": [],
+          "domains": [
+            "体验"
+          ],
+          "aspects": [
+            "a11y可用性"
+          ]
+        }
+      ],
+      "bindings": {
+        "agents@1": "agents.default",
+        "artifacts@1": "artifacts.r2",
+        "browser.cells@1": "browser.cells",
+        "compiler@1": "compiler.frontend",
+        "identity.access@1": "access.local",
+        "identity.policy@1": "security.rbac",
+        "mail@1": "mail.cloudflare",
+        "management@1": "management.default",
+        "model@1": "model.workers-ai",
+        "rendered-pages@1": "rendering.snapshot",
+        "renderer.astro@1": "renderer.astro",
+        "renderer.nunjucks@1": "renderer.nunjucks",
+        "rpc.client@1": "rpc.http",
+        "store@1": "store.d1",
+        "studio@1": "studio.default"
+      },
+      "edges": [
+        {
+          "providerId": "mail.cloudflare",
+          "consumerId": "access.local",
+          "protocol": {
+            "id": "mail",
+            "version": 1
+          }
+        },
+        {
+          "providerId": "security.rbac",
+          "consumerId": "access.local",
+          "protocol": {
+            "id": "identity.policy",
+            "version": 1
+          }
+        },
+        {
+          "providerId": "store.d1",
+          "consumerId": "access.local",
+          "protocol": {
+            "id": "store",
+            "version": 1
+          }
+        },
+        {
+          "providerId": "management.default",
+          "consumerId": "agents.default",
+          "protocol": {
+            "id": "management",
+            "version": 1
+          }
+        },
+        {
+          "providerId": "model.workers-ai",
+          "consumerId": "agents.default",
+          "protocol": {
+            "id": "model",
+            "version": 1
+          }
+        },
+        {
+          "providerId": "security.rbac",
+          "consumerId": "agents.default",
+          "protocol": {
+            "id": "identity.policy",
+            "version": 1
+          }
+        },
+        {
+          "providerId": "store.d1",
+          "consumerId": "agents.default",
+          "protocol": {
+            "id": "store",
+            "version": 1
+          }
+        },
+        {
+          "providerId": "artifacts.r2",
+          "consumerId": "management.default",
+          "protocol": {
+            "id": "artifacts",
+            "version": 1
+          }
+        },
+        {
+          "providerId": "compiler.frontend",
+          "consumerId": "management.default",
+          "protocol": {
+            "id": "compiler",
+            "version": 1
+          }
+        },
+        {
+          "providerId": "rendering.snapshot",
+          "consumerId": "management.default",
+          "protocol": {
+            "id": "rendered-pages",
+            "version": 1
+          }
+        },
+        {
+          "providerId": "security.rbac",
+          "consumerId": "management.default",
+          "protocol": {
+            "id": "identity.policy",
+            "version": 1
+          }
+        },
+        {
+          "providerId": "store.d1",
+          "consumerId": "management.default",
+          "protocol": {
+            "id": "store",
+            "version": 1
+          }
+        },
+        {
+          "providerId": "artifacts.r2",
+          "consumerId": "rendering.snapshot",
+          "protocol": {
+            "id": "artifacts",
+            "version": 1
+          }
+        },
+        {
+          "providerId": "browser.cells",
+          "consumerId": "rendering.snapshot",
+          "protocol": {
+            "id": "browser.cells",
+            "version": 1
+          }
+        },
+        {
+          "providerId": "renderer.astro",
+          "consumerId": "rendering.snapshot",
+          "protocol": {
+            "id": "renderer.astro",
+            "version": 1
+          }
+        },
+        {
+          "providerId": "renderer.nunjucks",
+          "consumerId": "rendering.snapshot",
+          "protocol": {
+            "id": "renderer.nunjucks",
+            "version": 1
+          }
+        }
+      ]
+    },
+    "build": {
+      "schemaVersion": 1,
+      "version": "0.1.0",
+      "configurationDigest": "f2e37ff74e7f9007ea76d8b7c735841ccce2b5ef85b7d44bf913622e02c6a882",
+      "sourceDigest": "108971065db9d5ad8d55a566cf6f51d8db84c9872c13c4384d64ae40989c0327",
+      "lockDigest": "39f2d9b09fbc9605cea81736bd15c2813bf5c09e90310408ef5773b961870397",
+      "runtime": "bun@1.4.3"
+    }
+  },
+  "publicationDigest": "866157baa36c8bfa0962ee1d1773fc47a2151a5b5300c22b70a22dade7ac18cd",
+  "checks": [
+    "studio document loads",
+    "login: axe WCAG A/AA checks",
+    "authenticated tenant selection",
+    "Hero authoring hides irrelevant counter configuration",
+    "Studio creates a localized front cell through the RPC adapter",
+    "Studio edits the expected definition revision",
+    "Studio can reuse the same immutable cell release in two instances",
+    "Studio assigns a unique repeated instance ID",
+    "Studio releases, composes and compiles all three localized previews",
+    "Studio preview links retain the application mount",
+    "Studio authored snapshot is available to authenticated preview",
+    "Studio compiled both repeated instances with independently selected native renderers",
+    "studio-en: axe WCAG A/AA checks",
+    "Chinese document locale",
+    "Chinese management labels",
+    "Japanese management labels",
+    "management keyboard focus reaches the next control",
+    "mobile studio has no horizontal overflow",
+    "mobile session has a sign-out control",
+    "published composition loads",
+    "published composition has one document owner",
+    "native document renderer matches the response provenance",
+    "published HTML is served from its immutable rendering bundle",
+    "published scripts, styles, theme and icon use mounted archived asset URLs",
+    "published home link stays in the application mount",
+    "all archived browser assets are available with immutable caching",
+    "both counter instances mount",
+    "both native renderer fragment providers are present",
+    "counter supports native keyboard activation",
+    "counter instances keep independent state",
+    "instance update formats with Intl",
+    "instance update applies localized button text",
+    "unmount removes the instance listener",
+    "remount creates one listener without duplicating activation",
+    "public-en: axe WCAG A/AA checks",
+    "mobile public page has no horizontal overflow",
+    "published Chinese locale renders",
+    "published Chinese counter has localized accessible text",
+    "public-zh-CN: axe WCAG A/AA checks",
+    "authenticated snapshot preview loads",
+    "browser has no console or uncaught runtime errors"
+  ],
+  "accessibility": [
+    {
+      "page": "login",
+      "violations": [],
+      "incomplete": 0
+    },
+    {
+      "page": "studio-en",
+      "violations": [],
+      "incomplete": 0
+    },
+    {
+      "page": "public-en",
+      "violations": [],
+      "incomplete": 0
+    },
+    {
+      "page": "public-zh-CN",
+      "violations": [],
+      "incomplete": 0
+    }
+  ],
+  "consoleErrors": []
+}

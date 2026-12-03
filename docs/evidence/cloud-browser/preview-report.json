@@ -1,0 +1,45 @@
+{
+  "passed": true,
+  "baseURL": "https://pub-enterprise.me-0bb.workers.dev",
+  "verifiedAt": "2026-10-16T20:42:23.204Z",
+  "snapshotId": "ba67e82fcc8c79727ab811640ecf106da5ae0ef7bb375a3858b47c0f1b991cf0",
+  "runtimeDigest": "e871fbcc1e20a1f8584e40c71f92d54f7a04564a4a44a2a5bb5639149955e9a4",
+  "previews": [
+    {
+      "locale": "en",
+      "path": "/preview/alpha/ba67e82fcc8c79727ab811640ecf106da5ae0ef7bb375a3858b47c0f1b991cf0/en",
+      "status": 200,
+      "anonymousStatus": 401,
+      "mountedInstances": 2,
+      "renderers": [
+        "nunjucks",
+        "astro"
+      ],
+      "consoleErrors": []
+    },
+    {
+      "locale": "zh-CN",
+      "path": "/preview/alpha/ba67e82fcc8c79727ab811640ecf106da5ae0ef7bb375a3858b47c0f1b991cf0/zh-CN",
+      "status": 200,
+      "anonymousStatus": 401,
+      "mountedInstances": 2,
+      "renderers": [
+        "nunjucks",
+        "astro"
+      ],
+      "consoleErrors": []
+    },
+    {
+      "locale": "ja",
+      "path": "/preview/alpha/ba67e82fcc8c79727ab811640ecf106da5ae0ef7bb375a3858b47c0f1b991cf0/ja",
+      "status": 200,
+      "anonymousStatus": 401,
+      "mountedInstances": 2,
+      "renderers": [
+        "nunjucks",
+        "astro"
+      ],
+      "consoleErrors": []
+    }
+  ]
+}

@@ -1,0 +1,787 @@
+{
+  "baseURL": "http://127.0.0.1:8787",
+  "verifiedAt": "2026-10-16T20:35:15.976Z",
+  "health": {
+    "status": "ready",
+    "distribution": "enterprise",
+    "version": "0.1.0",
+    "renderers": [
+      "astro",
+      "nunjucks"
+    ],
+    "features": {
+      "agents": true,
+      "approvals": true,
+      "audit": true
+    },
+    "composition": {
+      "schemaVersion": 1,
+      "components": [
+        {
+          "id": "security.rbac",
+          "version": "0.1.0",
+          "packageName": "@zako.tv/security",
+          "entrypoint": "shared/security/index.ts",
+          "execution": "server",
+          "provides": [
+            {
+              "id": "identity.policy",
+              "version": 1
+            }
+          ],
+          "requires": [],
+          "domains": [
+            "权限元"
+          ],
+          "aspects": [
+            "权限及审计",
+            "多租户"
+          ]
+        },
+        {
+          "id": "store.d1",
+          "version": "0.1.0",
+          "packageName": "@zako.tv/persistence",
+          "entrypoint": "services/persistence/index.ts",
+          "execution": "server",
+          "provides": [
+            {
+              "id": "store",
+              "version": 1
+            }
+          ],
+          "requires": [],
+          "domains": [
+            "运行"
+          ],
+          "aspects": [
+            "多租户",
+            "权限及审计"
+          ]
+        },
+        {
+          "id": "access.local",
+          "version": "0.1.0",
+          "packageName": "@zako.tv/access",
+          "entrypoint": "services/access/index.ts",
+          "execution": "server",
+          "provides": [
+            {
+              "id": "identity.access",
+              "version": 1
+            }
+          ],
+          "requires": [
+            {
+              "id": "store",
+              "version": 1
+            },
+            {
+              "id": "identity.policy",
+              "version": 1
+            }
+          ],
+          "domains": [
+            "接入"
+          ],
+          "aspects": [
+            "权限及审计",
+            "多租户",
+            "可观测性"
+          ]
+        },
+        {
+          "id": "artifacts.r2",
+          "version": "0.1.0",
+          "packageName": "@zako.tv/persistence",
+          "entrypoint": "services/persistence/index.ts",
+          "execution": "server",
+          "provides": [
+            {
+              "id": "artifacts",
+              "version": 1
+            }
+          ],
+          "requires": [],
+          "domains": [
+            "运行"
+          ],
+          "aspects": [
+            "多租户"
+          ]
+        },
+        {
+          "id": "compiler.frontend",
+          "version": "0.1.0",
+          "packageName": "@zako.tv/composition",
+          "entrypoint": "shared/composition/index.ts",
+          "execution": "server",
+          "provides": [
+            {
+              "id": "compiler",
+              "version": 1
+            }
+          ],
+          "requires": [],
+          "domains": [
+            "业务"
+          ],
+          "aspects": [
+            "国际化/本土化",
+            "多租户"
+          ]
+        },
+        {
+          "id": "browser.cells",
+          "version": "0.1.0",
+          "packageName": "@zako.tv/browser",
+          "entrypoint": "services/browser/composer.ts",
+          "execution": "browser",
+          "provides": [
+            {
+              "id": "browser.cells",
+              "version": 1
+            }
+          ],
+          "requires": [],
+          "domains": [
+            "体验"
+          ],
+          "aspects": [
+            "a11y可用性"
+          ]
+        },
+        {
+          "id": "renderer.astro",
+          "version": "0.1.0",
+          "packageName": "@zako.tv/astro",
+          "entrypoint": "services/renderers/astro/index.ts",
+          "execution": "server",
+          "provides": [
+            {
+              "id": "renderer.astro",
+              "version": 1
+            }
+          ],
+          "requires": [],
+          "domains": [
+            "体验"
+          ],
+          "aspects": [
+            "国际化/本土化",
+            "a11y可用性"
+          ]
+        },
+        {
+          "id": "renderer.nunjucks",
+          "version": "0.1.0",
+          "packageName": "@zako.tv/nunjucks",
+          "entrypoint": "services/renderers/nunjucks/index.ts",
+          "execution": "server",
+          "provides": [
+            {
+              "id": "renderer.nunjucks",
+              "version": 1
+            }
+          ],
+          "requires": [],
+          "domains": [
+            "体验"
+          ],
+          "aspects": [
+            "国际化/本土化",
+            "a11y可用性"
+          ]
+        },
+        {
+          "id": "rendering.snapshot",
+          "version": "0.1.0",
+          "packageName": "@zako.tv/rendering",
+          "entrypoint": "services/rendering/index.ts",
+          "execution": "server",
+          "provides": [
+            {
+              "id": "rendered-pages",
+              "version": 1
+            }
+          ],
+          "requires": [
+            {
+              "id": "artifacts",
+              "version": 1
+            },
+            {
+              "id": "renderer.astro",
+              "version": 1
+            },
+            {
+              "id": "renderer.nunjucks",
+              "version": 1
+            },
+            {
+              "id": "browser.cells",
+              "version": 1
+            }
+          ],
+          "domains": [
+            "体验",
+            "运行"
+          ],
+          "aspects": [
+            "国际化/本土化",
+            "多租户"
+          ]
+        },
+        {
+          "id": "management.default",
+          "version": "0.1.0",
+          "packageName": "@zako.tv/management",
+          "entrypoint": "services/management/index.ts",
+          "execution": "server",
+          "provides": [
+            {
+              "id": "management",
+              "version": 1
+            }
+          ],
+          "requires": [
+            {
+              "id": "store",
+              "version": 1
+            },
+            {
+              "id": "artifacts",
+              "version": 1
+            },
+            {
+              "id": "compiler",
+              "version": 1
+            },
+            {
+              "id": "identity.policy",
+              "version": 1
+            },
+            {
+              "id": "rendered-pages",
+              "version": 1
+            }
+          ],
+          "domains": [
+            "业务"
+          ],
+          "aspects": [
+            "国际化/本土化",
+            "权限及审计",
+            "多租户",
+            "可观测性"
+          ]
+        },
+        {
+          "id": "model.workers-ai",
+          "version": "0.1.0",
+          "packageName": "@zako.tv/inference",
+          "entrypoint": "services/inference/index.ts",
+          "execution": "server",
+          "provides": [
+            {
+              "id": "model",
+              "version": 1
+            }
+          ],
+          "requires": [],
+          "domains": [
+            "智能"
+          ],
+          "aspects": [
+            "可观测性"
+          ]
+        },
+        {
+          "id": "agents.default",
+          "version": "0.1.0",
+          "packageName": "@zako.tv/agents",
+          "entrypoint": "services/agents/index.ts",
+          "execution": "server",
+          "provides": [
+            {
+              "id": "agents",
+              "version": 1
+            }
+          ],
+          "requires": [
+            {
+              "id": "store",
+              "version": 1
+            },
+            {
+              "id": "management",
+              "version": 1
+            },
+            {
+              "id": "model",
+              "version": 1
+            },
+            {
+              "id": "identity.policy",
+              "version": 1
+            }
+          ],
+          "domains": [
+            "智能"
+          ],
+          "aspects": [
+            "权限及审计",
+            "多租户",
+            "可观测性"
+          ]
+        },
+        {
+          "id": "rpc.http",
+          "version": "0.1.0",
+          "packageName": "@zako.tv/http",
+          "entrypoint": "services/http/index.ts",
+          "execution": "browser",
+          "provides": [
+            {
+              "id": "rpc.client",
+              "version": 1
+            }
+          ],
+          "requires": [],
+          "domains": [
+            "分布式RPC",
+            "接入"
+          ],
+          "aspects": [
+            "可观测性"
+          ]
+        },
+        {
+          "id": "studio.default",
+          "version": "0.1.0",
+          "packageName": "@zako.tv/studio",
+          "entrypoint": "apps/studio/index.ts",
+          "execution": "server",
+          "provides": [
+            {
+              "id": "studio",
+              "version": 1
+            }
+          ],
+          "requires": [],
+          "domains": [
+            "体验"
+          ],
+          "aspects": [
+            "a11y可用性"
+          ]
+        }
+      ],
+      "bindings": {
+        "agents@1": "agents.default",
+        "artifacts@1": "artifacts.r2",
+        "browser.cells@1": "browser.cells",
+        "compiler@1": "compiler.frontend",
+        "identity.access@1": "access.local",
+        "identity.policy@1": "security.rbac",
+        "management@1": "management.default",
+        "model@1": "model.workers-ai",
+        "rendered-pages@1": "rendering.snapshot",
+        "renderer.astro@1": "renderer.astro",
+        "renderer.nunjucks@1": "renderer.nunjucks",
+        "rpc.client@1": "rpc.http",
+        "store@1": "store.d1",
+        "studio@1": "studio.default"
+      },
+      "edges": [
+        {
+          "providerId": "security.rbac",
+          "consumerId": "access.local",
+          "protocol": {
+            "id": "identity.policy",
+            "version": 1
+          }
+        },
+        {
+          "providerId": "store.d1",
+          "consumerId": "access.local",
+          "protocol": {
+            "id": "store",
+            "version": 1
+          }
+        },
+        {
+          "providerId": "management.default",
+          "consumerId": "agents.default",
+          "protocol": {
+            "id": "management",
+            "version": 1
+          }
+        },
+        {
+          "providerId": "model.workers-ai",
+          "consumerId": "agents.default",
+          "protocol": {
+            "id": "model",
+            "version": 1
+          }
+        },
+        {
+          "providerId": "security.rbac",
+          "consumerId": "agents.default",
+          "protocol": {
+            "id": "identity.policy",
+            "version": 1
+          }
+        },
+        {
+          "providerId": "store.d1",
+          "consumerId": "agents.default",
+          "protocol": {
+            "id": "store",
+            "version": 1
+          }
+        },
+        {
+          "providerId": "artifacts.r2",
+          "consumerId": "management.default",
+          "protocol": {
+            "id": "artifacts",
+            "version": 1
+          }
+        },
+        {
+          "providerId": "compiler.frontend",
+          "consumerId": "management.default",
+          "protocol": {
+            "id": "compiler",
+            "version": 1
+          }
+        },
+        {
+          "providerId": "rendering.snapshot",
+          "consumerId": "management.default",
+          "protocol": {
+            "id": "rendered-pages",
+            "version": 1
+          }
+        },
+        {
+          "providerId": "security.rbac",
+          "consumerId": "management.default",
+          "protocol": {
+            "id": "identity.policy",
+            "version": 1
+          }
+        },
+        {
+          "providerId": "store.d1",
+          "consumerId": "management.default",
+          "protocol": {
+            "id": "store",
+            "version": 1
+          }
+        },
+        {
+          "providerId": "artifacts.r2",
+          "consumerId": "rendering.snapshot",
+          "protocol": {
+            "id": "artifacts",
+            "version": 1
+          }
+        },
+        {
+          "providerId": "browser.cells",
+          "consumerId": "rendering.snapshot",
+          "protocol": {
+            "id": "browser.cells",
+            "version": 1
+          }
+        },
+        {
+          "providerId": "renderer.astro",
+          "consumerId": "rendering.snapshot",
+          "protocol": {
+            "id": "renderer.astro",
+            "version": 1
+          }
+        },
+        {
+          "providerId": "renderer.nunjucks",
+          "consumerId": "rendering.snapshot",
+          "protocol": {
+            "id": "renderer.nunjucks",
+            "version": 1
+          }
+        }
+      ]
+    },
+    "build": {
+      "schemaVersion": 1,
+      "version": "0.1.0",
+      "configurationDigest": "3c9088c4a6dbb757a05db310940a14a8c66e81522d164a69ef5902327dc029bc",
+      "sourceDigest": "e871fbcc1e20a1f8584e40c71f92d54f7a04564a4a44a2a5bb5639149955e9a4",
+      "lockDigest": "642222c7c2e426b196da8833f0e6a99b626ee41bc61e0abf6fdfbf6711f5f985",
+      "runtime": "bun@1.4.3"
+    }
+  },
+  "aiExecuted": false,
+  "snapshotDigest": "866157baa36c8bfa0962ee1d1773fc47a2151a5b5300c22b70a22dade7ac18cd",
+  "evidence": [
+    {
+      "name": "Runtime health",
+      "traceId": "fd3c6f0a220e4e2795c40375d5cb6b32",
+      "status": 200
+    },
+    {
+      "name": "Reusable HTTP RPC transport interoperates with runtime",
+      "traceId": "c9e885aa9d8249a2a8398037fbf5dc37",
+      "status": 200
+    },
+    {
+      "name": "Secret-gated one-time bootstrap",
+      "status": 409
+    },
+    {
+      "name": "Password login and secure session",
+      "traceId": "c36fce30d42e4d28aa2063fefca25939",
+      "status": 200
+    },
+    {
+      "name": "Password login and secure session",
+      "traceId": "f8c3de2c0db14eb2b2ea68efa62bba44",
+      "status": 200
+    },
+    {
+      "name": "Password login and secure session",
+      "traceId": "27ba46fcdb2149b9bdf53be9124b988f",
+      "status": 200
+    },
+    {
+      "name": "Password login and secure session",
+      "traceId": "a2b831f92c3f4c2a91cdea0dbe3d9e1d",
+      "status": 200
+    },
+    {
+      "name": "Anonymous management denied",
+      "traceId": "288c793fb3ca402fb2138ea0ec901866",
+      "status": 401
+    },
+    {
+      "name": "Tenant membership enforced",
+      "traceId": "9414857170dd4190a1b535d3df8eb86e",
+      "status": 403
+    },
+    {
+      "name": "Cross-origin mutation denied",
+      "traceId": "ae3eac6a16134a9eaac4b77c9cc38ec6",
+      "status": 403
+    },
+    {
+      "name": "Create localized front cell",
+      "traceId": "add3a533973f4064820526de6be5eeae",
+      "status": 201
+    },
+    {
+      "name": "Idempotent create returns original result",
+      "traceId": "4ce151659a7446dfbaa43315a4afbb2f",
+      "status": 201
+    },
+    {
+      "name": "Idempotency rejects changed payload",
+      "traceId": "6384ea36af3040e2983e4a5e2d1f75a5",
+      "status": 409
+    },
+    {
+      "name": "Reviewer cannot author",
+      "traceId": "2fd1e790f1004af89394e7cff30da809",
+      "status": 403
+    },
+    {
+      "name": "Other tenant cannot update known ID",
+      "traceId": "c0dafed7c19342efb2065b3d18368a46",
+      "status": 404
+    },
+    {
+      "name": "Register immutable FC release",
+      "traceId": "8e76916c27fd47ec81104c6d2798c550",
+      "status": 201
+    },
+    {
+      "name": "Compose different renderer fragments",
+      "traceId": "0ed8cdefe8b048039ed3ffd70dbbdd60",
+      "status": 201
+    },
+    {
+      "name": "Compile integrity-checked snapshot",
+      "traceId": "375309e6f6fa41a28c9eae5f0bf39475",
+      "status": 201
+    },
+    {
+      "name": "Self-approval rejected",
+      "traceId": "96f4bcc7c7e246bbbdad896d040dce92",
+      "status": 403
+    },
+    {
+      "name": "Read publication revision",
+      "traceId": "b3267b62255149b781e3ec260fb36016",
+      "status": 200
+    },
+    {
+      "name": "Unapproved publication rejected",
+      "traceId": "d51df5b46eb14cf59e1d0cf80da45c43",
+      "status": 403
+    },
+    {
+      "name": "Independent reviewer approves exact digest",
+      "traceId": "23ef983e8def482ea34f6294d4dadc3a",
+      "status": 201
+    },
+    {
+      "name": "Read existing publication",
+      "traceId": "3ea197f1b7004feaad7635b6ac063b92",
+      "status": 200
+    },
+    {
+      "name": "Publish approved immutable snapshot",
+      "traceId": "4a5254c1e8d8482f9e68a2ce6ba31ab3",
+      "status": 201
+    },
+    {
+      "name": "Sealed native rendering and assets, one document, locale en, conditional cache",
+      "traceId": "78f3373d06f84f168a52be066c2c7d1b",
+      "status": 200,
+      "details": {
+        "runtimeDigest": "e871fbcc1e20a1f8584e40c71f92d54f7a04564a4a44a2a5bb5639149955e9a4",
+        "versionedAssets": 4
+      }
+    },
+    {
+      "name": "Sealed native rendering and assets, one document, locale zh-CN, conditional cache",
+      "traceId": "8f872fd58fd5415196b2ed898e0fe48a",
+      "status": 200,
+      "details": {
+        "runtimeDigest": "e871fbcc1e20a1f8584e40c71f92d54f7a04564a4a44a2a5bb5639149955e9a4",
+        "versionedAssets": 4
+      }
+    },
+    {
+      "name": "Sealed native rendering and assets, one document, locale ja, conditional cache",
+      "traceId": "86042389fc2845a8a7376a3c07af3f3e",
+      "status": 200,
+      "details": {
+        "runtimeDigest": "e871fbcc1e20a1f8584e40c71f92d54f7a04564a4a44a2a5bb5639149955e9a4",
+        "versionedAssets": 4
+      }
+    },
+    {
+      "name": "Anonymous preview is denied",
+      "traceId": "af0d7cb5cc58450e9a6bc4f44d2a92ff",
+      "status": 401
+    },
+    {
+      "name": "Immutable theme assets remain tenant scoped",
+      "status": 404
+    },
+    {
+      "name": "Stale revision rejected",
+      "traceId": "ec708675c8274df8b57c9ac3b0a9322f",
+      "status": 409
+    },
+    {
+      "name": "Update definition without mutating old release",
+      "traceId": "8a6767633f094f4ebca9f0f9d3604052",
+      "status": 200
+    },
+    {
+      "name": "Replay preserves original envelope after later edits",
+      "traceId": "b1559277aa0c48f7953ad97b77e04c4f",
+      "status": 201
+    },
+    {
+      "name": "Register immutable FC release",
+      "traceId": "c8b64d46e0504074b30bb4d821d64d0a",
+      "status": 201
+    },
+    {
+      "name": "Compose different renderer fragments",
+      "traceId": "ff532faba5534febacb2fb8b7cccf72f",
+      "status": 201
+    },
+    {
+      "name": "Compile integrity-checked snapshot",
+      "traceId": "913d3e48178a457693566c4d753aed69",
+      "status": 201
+    },
+    {
+      "name": "Approve replacement exact snapshot",
+      "traceId": "09736d3473ad4cf59753301d2f03ea65",
+      "status": 201
+    },
+    {
+      "name": "Switch document owner to Nunjucks",
+      "traceId": "edb23052f4d74bf5a73551da1a27547b",
+      "status": 201
+    },
+    {
+      "name": "Roll back to exact prior snapshot",
+      "traceId": "d5624d16e0ac4692a5e3135ef903b604",
+      "status": 201
+    },
+    {
+      "name": "Create separate tenant content",
+      "traceId": "696ae50e755343298fc33526033b08e6",
+      "status": 201
+    },
+    {
+      "name": "Register immutable FC release",
+      "traceId": "afe6610cbbaf4677958552ecf5606b04",
+      "status": 201
+    },
+    {
+      "name": "Compose different renderer fragments",
+      "traceId": "6a37a4c6aee040e7b2399e33cf79f755",
+      "status": 201
+    },
+    {
+      "name": "Compile integrity-checked snapshot",
+      "traceId": "6708002665eb4c31894b4bfa1606ed24",
+      "status": 201
+    },
+    {
+      "name": "Separate tenant approval",
+      "traceId": "1e00b6efcd5340148a24348717e5c8a1",
+      "status": 201
+    },
+    {
+      "name": "Read second tenant publication",
+      "traceId": "5da9c7156b7742b7b368fbabd2674ece",
+      "status": 200
+    },
+    {
+      "name": "Publish independent second tenant",
+      "traceId": "d0e104ccdbb945c9bc9aeab16f6bc9a0",
+      "status": 201
+    },
+    {
+      "name": "Cross-tenant snapshot cannot be approved",
+      "traceId": "a3326abc5ed8420297c8c2444740f72c",
+      "status": 404
+    },
+    {
+      "name": "Author cannot inspect audit",
+      "traceId": "83f846a52a374cfd92b87d75d71a5367",
+      "status": 403
+    },
+    {
+      "name": "Read tenant-scoped durable mutation audit",
+      "traceId": "c0e0a725a04445f6a145da714cc4f9b8",
+      "status": 200
+    },
+    {
+      "name": "Read correlated tenant request spans",
+      "traceId": "68ed25f8d0ea4a069b7b72b9f1eb3ea8",
+      "status": 200
+    }
+  ]
+}

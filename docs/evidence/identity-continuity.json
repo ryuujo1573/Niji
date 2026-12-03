@@ -1,0 +1,57 @@
+{
+  "passed": true,
+  "verifiedAt": "2026-10-19T08:47:38.238Z",
+  "sourceBefore": "e871fbcc1e20a1f8584e40c71f92d54f7a04564a4a44a2a5bb5639149955e9a4",
+  "sourceAfter": "e828fe877580ca9ac18ab864e5a384faa6dd66900909f3ab682bf928403f7352",
+  "priorRecoveryVersion": "7f43120c-204b-43e5-a398-956d461767ba",
+  "pages": [
+    {
+      "path": "/sites/alpha/en",
+      "bytesUnchanged": true,
+      "etagUnchanged": true,
+      "releaseUnchanged": true,
+      "archivedRuntimeUnchanged": true,
+      "conditionalStatus": 304
+    },
+    {
+      "path": "/sites/alpha/zh-CN",
+      "bytesUnchanged": true,
+      "etagUnchanged": true,
+      "releaseUnchanged": true,
+      "archivedRuntimeUnchanged": true,
+      "conditionalStatus": 304
+    },
+    {
+      "path": "/sites/alpha/ja",
+      "bytesUnchanged": true,
+      "etagUnchanged": true,
+      "releaseUnchanged": true,
+      "archivedRuntimeUnchanged": true,
+      "conditionalStatus": 304
+    },
+    {
+      "path": "/sites/beta/en",
+      "bytesUnchanged": true,
+      "etagUnchanged": true,
+      "releaseUnchanged": true,
+      "archivedRuntimeUnchanged": true,
+      "conditionalStatus": 304
+    },
+    {
+      "path": "/sites/beta/zh-CN",
+      "bytesUnchanged": true,
+      "etagUnchanged": true,
+      "releaseUnchanged": true,
+      "archivedRuntimeUnchanged": true,
+      "conditionalStatus": 304
+    },
+    {
+      "path": "/sites/beta/ja",
+      "bytesUnchanged": true,
+      "etagUnchanged": true,
+      "releaseUnchanged": true,
+      "archivedRuntimeUnchanged": true,
+      "conditionalStatus": 304
+    }
+  ]
+}

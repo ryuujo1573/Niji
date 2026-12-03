@@ -1,0 +1,822 @@
+{
+  "schemaVersion": 1,
+  "status": "deployed",
+  "startedAt": "2026-10-16T20:34:11.262Z",
+  "stack": "pub-enterprise",
+  "stage": "poc",
+  "configurationDigest": "3c9088c4a6dbb757a05db310940a14a8c66e81522d164a69ef5902327dc029bc",
+  "sourceDigest": "e871fbcc1e20a1f8584e40c71f92d54f7a04564a4a44a2a5bb5639149955e9a4",
+  "lockDigest": "642222c7c2e426b196da8833f0e6a99b626ee41bc61e0abf6fdfbf6711f5f985",
+  "workerSha256": "333be3fe6b592562eca0b7d78fb412d88c0c493440e6855e2c7ab72ce8fdacd4",
+  "buildRuntime": "bun@1.4.3",
+  "plan": {
+    "resourcesCreated": [
+      "application",
+      "database",
+      "artifacts"
+    ],
+    "bindingChanges": [
+      "AI",
+      "ARTIFACTS",
+      "BOOTSTRAP_SECRET",
+      "DB",
+      "DISTRIBUTION",
+      "SESSION_SECRET"
+    ]
+  },
+  "checks": {
+    "dedicatedNamesPreviouslyAbsent": true,
+    "modelCatalogAvailable": true,
+    "healthBuildMatches": true,
+    "databaseBindingQuery": true,
+    "assetStatus": 200,
+    "studioStatus": 200,
+    "nativeWorkerInferenceVerified": true,
+    "accountRestInferenceVerified": true,
+    "sealedPublicationContinuityVerified": true,
+    "auditMigrationPreservedHistory": true,
+    "noOpReapplyVerified": true,
+    "nativeAIWriteVerified": true
+  },
+  "completedAt": "2026-10-16T20:34:46.485Z",
+  "outputs": {
+    "url": "https://pub-enterprise.me-0bb.workers.dev",
+    "workerName": "pub-enterprise",
+    "databaseId": "38c14653-1fc2-4da7-9945-d2c368abc774",
+    "databaseName": "pub-enterprise-db",
+    "artifactBucketName": "pub-enterprise-artifacts",
+    "distributionVersion": "0.1.0"
+  },
+  "health": {
+    "httpStatus": 200,
+    "status": "ready",
+    "distribution": "enterprise",
+    "version": "0.1.0",
+    "renderers": [
+      "astro",
+      "nunjucks"
+    ],
+    "features": {
+      "agents": true,
+      "approvals": true,
+      "audit": true
+    },
+    "composition": {
+      "schemaVersion": 1,
+      "components": [
+        {
+          "id": "security.rbac",
+          "version": "0.1.0",
+          "packageName": "@zako.tv/security",
+          "entrypoint": "shared/security/index.ts",
+          "execution": "server",
+          "provides": [
+            {
+              "id": "identity.policy",
+              "version": 1
+            }
+          ],
+          "requires": [],
+          "domains": [
+            "权限元"
+          ],
+          "aspects": [
+            "权限及审计",
+            "多租户"
+          ]
+        },
+        {
+          "id": "store.d1",
+          "version": "0.1.0",
+          "packageName": "@zako.tv/persistence",
+          "entrypoint": "services/persistence/index.ts",
+          "execution": "server",
+          "provides": [
+            {
+              "id": "store",
+              "version": 1
+            }
+          ],
+          "requires": [],
+          "domains": [
+            "运行"
+          ],
+          "aspects": [
+            "多租户",
+            "权限及审计"
+          ]
+        },
+        {
+          "id": "access.local",
+          "version": "0.1.0",
+          "packageName": "@zako.tv/access",
+          "entrypoint": "services/access/index.ts",
+          "execution": "server",
+          "provides": [
+            {
+              "id": "identity.access",
+              "version": 1
+            }
+          ],
+          "requires": [
+            {
+              "id": "store",
+              "version": 1
+            },
+            {
+              "id": "identity.policy",
+              "version": 1
+            }
+          ],
+          "domains": [
+            "接入"
+          ],
+          "aspects": [
+            "权限及审计",
+            "多租户",
+            "可观测性"
+          ]
+        },
+        {
+          "id": "artifacts.r2",
+          "version": "0.1.0",
+          "packageName": "@zako.tv/persistence",
+          "entrypoint": "services/persistence/index.ts",
+          "execution": "server",
+          "provides": [
+            {
+              "id": "artifacts",
+              "version": 1
+            }
+          ],
+          "requires": [],
+          "domains": [
+            "运行"
+          ],
+          "aspects": [
+            "多租户"
+          ]
+        },
+        {
+          "id": "compiler.frontend",
+          "version": "0.1.0",
+          "packageName": "@zako.tv/composition",
+          "entrypoint": "shared/composition/index.ts",
+          "execution": "server",
+          "provides": [
+            {
+              "id": "compiler",
+              "version": 1
+            }
+          ],
+          "requires": [],
+          "domains": [
+            "业务"
+          ],
+          "aspects": [
+            "国际化/本土化",
+            "多租户"
+          ]
+        },
+        {
+          "id": "browser.cells",
+          "version": "0.1.0",
+          "packageName": "@zako.tv/browser",
+          "entrypoint": "services/browser/composer.ts",
+          "execution": "browser",
+          "provides": [
+            {
+              "id": "browser.cells",
+              "version": 1
+            }
+          ],
+          "requires": [],
+          "domains": [
+            "体验"
+          ],
+          "aspects": [
+            "a11y可用性"
+          ]
+        },
+        {
+          "id": "renderer.astro",
+          "version": "0.1.0",
+          "packageName": "@zako.tv/astro",
+          "entrypoint": "services/renderers/astro/index.ts",
+          "execution": "server",
+          "provides": [
+            {
+              "id": "renderer.astro",
+              "version": 1
+            }
+          ],
+          "requires": [],
+          "domains": [
+            "体验"
+          ],
+          "aspects": [
+            "国际化/本土化",
+            "a11y可用性"
+          ]
+        },
+        {
+          "id": "renderer.nunjucks",
+          "version": "0.1.0",
+          "packageName": "@zako.tv/nunjucks",
+          "entrypoint": "services/renderers/nunjucks/index.ts",
+          "execution": "server",
+          "provides": [
+            {
+              "id": "renderer.nunjucks",
+              "version": 1
+            }
+          ],
+          "requires": [],
+          "domains": [
+            "体验"
+          ],
+          "aspects": [
+            "国际化/本土化",
+            "a11y可用性"
+          ]
+        },
+        {
+          "id": "rendering.snapshot",
+          "version": "0.1.0",
+          "packageName": "@zako.tv/rendering",
+          "entrypoint": "services/rendering/index.ts",
+          "execution": "server",
+          "provides": [
+            {
+              "id": "rendered-pages",
+              "version": 1
+            }
+          ],
+          "requires": [
+            {
+              "id": "artifacts",
+              "version": 1
+            },
+            {
+              "id": "renderer.astro",
+              "version": 1
+            },
+            {
+              "id": "renderer.nunjucks",
+              "version": 1
+            },
+            {
+              "id": "browser.cells",
+              "version": 1
+            }
+          ],
+          "domains": [
+            "体验",
+            "运行"
+          ],
+          "aspects": [
+            "国际化/本土化",
+            "多租户"
+          ]
+        },
+        {
+          "id": "management.default",
+          "version": "0.1.0",
+          "packageName": "@zako.tv/management",
+          "entrypoint": "services/management/index.ts",
+          "execution": "server",
+          "provides": [
+            {
+              "id": "management",
+              "version": 1
+            }
+          ],
+          "requires": [
+            {
+              "id": "store",
+              "version": 1
+            },
+            {
+              "id": "artifacts",
+              "version": 1
+            },
+            {
+              "id": "compiler",
+              "version": 1
+            },
+            {
+              "id": "identity.policy",
+              "version": 1
+            },
+            {
+              "id": "rendered-pages",
+              "version": 1
+            }
+          ],
+          "domains": [
+            "业务"
+          ],
+          "aspects": [
+            "国际化/本土化",
+            "权限及审计",
+            "多租户",
+            "可观测性"
+          ]
+        },
+        {
+          "id": "model.workers-ai",
+          "version": "0.1.0",
+          "packageName": "@zako.tv/inference",
+          "entrypoint": "services/inference/index.ts",
+          "execution": "server",
+          "provides": [
+            {
+              "id": "model",
+              "version": 1
+            }
+          ],
+          "requires": [],
+          "domains": [
+            "智能"
+          ],
+          "aspects": [
+            "可观测性"
+          ]
+        },
+        {
+          "id": "agents.default",
+          "version": "0.1.0",
+          "packageName": "@zako.tv/agents",
+          "entrypoint": "services/agents/index.ts",
+          "execution": "server",
+          "provides": [
+            {
+              "id": "agents",
+              "version": 1
+            }
+          ],
+          "requires": [
+            {
+              "id": "store",
+              "version": 1
+            },
+            {
+              "id": "management",
+              "version": 1
+            },
+            {
+              "id": "model",
+              "version": 1
+            },
+            {
+              "id": "identity.policy",
+              "version": 1
+            }
+          ],
+          "domains": [
+            "智能"
+          ],
+          "aspects": [
+            "权限及审计",
+            "多租户",
+            "可观测性"
+          ]
+        },
+        {
+          "id": "rpc.http",
+          "version": "0.1.0",
+          "packageName": "@zako.tv/http",
+          "entrypoint": "services/http/index.ts",
+          "execution": "browser",
+          "provides": [
+            {
+              "id": "rpc.client",
+              "version": 1
+            }
+          ],
+          "requires": [],
+          "domains": [
+            "分布式RPC",
+            "接入"
+          ],
+          "aspects": [
+            "可观测性"
+          ]
+        },
+        {
+          "id": "studio.default",
+          "version": "0.1.0",
+          "packageName": "@zako.tv/studio",
+          "entrypoint": "apps/studio/index.ts",
+          "execution": "server",
+          "provides": [
+            {
+              "id": "studio",
+              "version": 1
+            }
+          ],
+          "requires": [],
+          "domains": [
+            "体验"
+          ],
+          "aspects": [
+            "a11y可用性"
+          ]
+        }
+      ],
+      "bindings": {
+        "agents@1": "agents.default",
+        "artifacts@1": "artifacts.r2",
+        "browser.cells@1": "browser.cells",
+        "compiler@1": "compiler.frontend",
+        "identity.access@1": "access.local",
+        "identity.policy@1": "security.rbac",
+        "management@1": "management.default",
+        "model@1": "model.workers-ai",
+        "rendered-pages@1": "rendering.snapshot",
+        "renderer.astro@1": "renderer.astro",
+        "renderer.nunjucks@1": "renderer.nunjucks",
+        "rpc.client@1": "rpc.http",
+        "store@1": "store.d1",
+        "studio@1": "studio.default"
+      },
+      "edges": [
+        {
+          "providerId": "security.rbac",
+          "consumerId": "access.local",
+          "protocol": {
+            "id": "identity.policy",
+            "version": 1
+          }
+        },
+        {
+          "providerId": "store.d1",
+          "consumerId": "access.local",
+          "protocol": {
+            "id": "store",
+            "version": 1
+          }
+        },
+        {
+          "providerId": "management.default",
+          "consumerId": "agents.default",
+          "protocol": {
+            "id": "management",
+            "version": 1
+          }
+        },
+        {
+          "providerId": "model.workers-ai",
+          "consumerId": "agents.default",
+          "protocol": {
+            "id": "model",
+            "version": 1
+          }
+        },
+        {
+          "providerId": "security.rbac",
+          "consumerId": "agents.default",
+          "protocol": {
+            "id": "identity.policy",
+            "version": 1
+          }
+        },
+        {
+          "providerId": "store.d1",
+          "consumerId": "agents.default",
+          "protocol": {
+            "id": "store",
+            "version": 1
+          }
+        },
+        {
+          "providerId": "artifacts.r2",
+          "consumerId": "management.default",
+          "protocol": {
+            "id": "artifacts",
+            "version": 1
+          }
+        },
+        {
+          "providerId": "compiler.frontend",
+          "consumerId": "management.default",
+          "protocol": {
+            "id": "compiler",
+            "version": 1
+          }
+        },
+        {
+          "providerId": "rendering.snapshot",
+          "consumerId": "management.default",
+          "protocol": {
+            "id": "rendered-pages",
+            "version": 1
+          }
+        },
+        {
+          "providerId": "security.rbac",
+          "consumerId": "management.default",
+          "protocol": {
+            "id": "identity.policy",
+            "version": 1
+          }
+        },
+        {
+          "providerId": "store.d1",
+          "consumerId": "management.default",
+          "protocol": {
+            "id": "store",
+            "version": 1
+          }
+        },
+        {
+          "providerId": "artifacts.r2",
+          "consumerId": "rendering.snapshot",
+          "protocol": {
+            "id": "artifacts",
+            "version": 1
+          }
+        },
+        {
+          "providerId": "browser.cells",
+          "consumerId": "rendering.snapshot",
+          "protocol": {
+            "id": "browser.cells",
+            "version": 1
+          }
+        },
+        {
+          "providerId": "renderer.astro",
+          "consumerId": "rendering.snapshot",
+          "protocol": {
+            "id": "renderer.astro",
+            "version": 1
+          }
+        },
+        {
+          "providerId": "renderer.nunjucks",
+          "consumerId": "rendering.snapshot",
+          "protocol": {
+            "id": "renderer.nunjucks",
+            "version": 1
+          }
+        }
+      ]
+    },
+    "build": {
+      "schemaVersion": 1,
+      "version": "0.1.0",
+      "configurationDigest": "3c9088c4a6dbb757a05db310940a14a8c66e81522d164a69ef5902327dc029bc",
+      "sourceDigest": "e871fbcc1e20a1f8584e40c71f92d54f7a04564a4a44a2a5bb5639149955e9a4",
+      "lockDigest": "642222c7c2e426b196da8833f0e6a99b626ee41bc61e0abf6fdfbf6711f5f985",
+      "runtime": "bun@1.4.3"
+    }
+  },
+  "resourceVerification": {
+    "verifiedAt": "2026-10-16T20:34:46.485Z",
+    "bindings": [
+      {
+        "name": "AI",
+        "type": "ai"
+      },
+      {
+        "name": "ALCHEMY_CLOUDFLARE_ACCOUNT_ID",
+        "type": "plain_text"
+      },
+      {
+        "name": "ALCHEMY_PHASE",
+        "type": "plain_text"
+      },
+      {
+        "name": "ALCHEMY_STACK_NAME",
+        "type": "plain_text"
+      },
+      {
+        "name": "ALCHEMY_STAGE",
+        "type": "plain_text"
+      },
+      {
+        "name": "ALCHEMY_WORKER_NAME",
+        "type": "plain_text"
+      },
+      {
+        "name": "ARTIFACTS",
+        "type": "r2_bucket"
+      },
+      {
+        "name": "ASSETS",
+        "type": "assets"
+      },
+      {
+        "name": "BOOTSTRAP_SECRET",
+        "type": "secret_text"
+      },
+      {
+        "name": "DB",
+        "type": "d1"
+      },
+      {
+        "name": "DISTRIBUTION",
+        "type": "plain_text"
+      },
+      {
+        "name": "SESSION_SECRET",
+        "type": "secret_text"
+      }
+    ],
+    "observability": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "redact_query_string": false,
+      "logs": {
+        "enabled": true,
+        "head_sampling_rate": 1,
+        "persist": true,
+        "invocation_logs": true
+      },
+      "traces": {
+        "enabled": true,
+        "persist": true,
+        "head_sampling_rate": 1
+      }
+    },
+    "artifactLocks": {
+      "rules": [
+        {
+          "id": "immutable-releases",
+          "enabled": true,
+          "prefix": "",
+          "condition": {
+            "type": "Age",
+            "maxAgeSeconds": 2592000
+          }
+        }
+      ]
+    },
+    "baselineMigrations": [
+      {
+        "name": "schema.sql",
+        "hash": "76d048501850b88e59603023c5fbd1b13f474ca10ef5bc7e8c56aaa68d0af82f"
+      },
+      {
+        "name": "v0002-audit-identity.sql",
+        "hash": "724e45825cd06aac2898745ad07b8e9df719de39f0401efdb82edf2ffa06d688"
+      }
+    ],
+    "tables": [
+      "__alchemy_migrations",
+      "audit",
+      "auth_attempts",
+      "operations",
+      "records",
+      "request_spans",
+      "sessions",
+      "users"
+    ]
+  },
+  "deploymentCompletedAt": "2026-10-16T20:34:21.143Z",
+  "workerHashMethod": "SHA-256 of frozen dist/worker.js verified against distribution.lock.json before deployment; health sourceDigest and configurationDigest checked afterward",
+  "toolchain": {
+    "alchemy": "2.0.0-beta.83",
+    "effect": "4.0.5",
+    "wrangler": "4.151.0"
+  },
+  "modelInference": {
+    "transport": "Cloudflare REST API",
+    "model": "@cf/meta/llama-3.1-8b-instruct-fp8",
+    "httpStatus": 200,
+    "success": true,
+    "promptClass": "constant nonsensitive test prompt",
+    "returnedTool": "list_cells",
+    "nativeWorkerBinding": false
+  },
+  "previousDeployments": [
+    {
+      "sourceDigest": "c9ffa45e0a03435cf92ad4415142786af0b3e70fd5712c18c4fefad48009bde7",
+      "configurationDigest": "37d28962c6bbde3ea79f73a1b56ad7920d0c1e2791cda54131b6075cfde5e4a0",
+      "workerSha256": "0639e77d835fa66923172ddcff41bb426c77d7e73f086125bf4ba6111173a4d8",
+      "completedAt": "2026-10-16T20:04:09.604Z"
+    },
+    {
+      "sourceDigest": "c56abade8555441350b36bb543fe669a322e4f924ce5c8b8df02dc92c7aaf59e",
+      "configurationDigest": "37d28962c6bbde3ea79f73a1b56ad7920d0c1e2791cda54131b6075cfde5e4a0",
+      "workerSha256": "3cdfcebe1080c397d88768978a2c0c54674417662ed78fdebcc6045451806214",
+      "completedAt": "2026-10-16T20:08:56.778Z",
+      "nativeInference": {
+        "transport": "native Worker AI binding and authenticated domain agent",
+        "httpStatus": 201,
+        "traceId": "d4eed57de58d410087dcb588f8a83f03",
+        "durationMs": 4116,
+        "status": "completed",
+        "model": "@cf/meta/llama-3.1-8b-instruct-fp8",
+        "tools": [
+          "list_cells"
+        ]
+      }
+    },
+    {
+      "sourceDigest": "9a005ad248d1f76275bdc467fe14df41360cc60bcd322b525b7a01aaad7e3fe2",
+      "configurationDigest": "3c9088c4a6dbb757a05db310940a14a8c66e81522d164a69ef5902327dc029bc",
+      "workerSha256": "eafc32be5addfe98aef7d3a0a856437266a8308781ac40120f3ccc6bc3414868",
+      "completedAt": "2026-10-16T20:19:31.508Z"
+    },
+    {
+      "sourceDigest": "3b732724b3420aa5c2e6baa02e05c14559e520c19a072230aa6aafe08a4047be",
+      "configurationDigest": "3c9088c4a6dbb757a05db310940a14a8c66e81522d164a69ef5902327dc029bc",
+      "workerSha256": "dbad70fd23ee58e29862fb1af307649d7ad49aba4a788ac768f6b845cd7f083e",
+      "completedAt": "2026-10-16T20:24:03.643Z"
+    }
+  ],
+  "latestPlan": {
+    "resourceUpdates": [
+      "application"
+    ],
+    "resourceNoops": [
+      "database",
+      "artifacts"
+    ],
+    "bindingsUnchanged": true
+  },
+  "localInferenceDiagnostic": {
+    "verifiedAt": "2026-10-16T20:14:48.664Z",
+    "application": {
+      "httpStatus": 500,
+      "code": "INTERNAL",
+      "traceId": "b4a8b81e1d0a432c95bdb603c233d80c",
+      "sourceDigest": "71f622504accbfe9a6adf3c12a8c3fb4554c5452976734dde8d924de7ccf4aa0"
+    },
+    "isolatedProxy": {
+      "api": "Wrangler getPlatformProxy",
+      "persist": false,
+      "remoteBindings": true,
+      "model": "@cf/meta/llama-3.1-8b-instruct-fp8",
+      "errorName": "Error",
+      "message": "Network connection lost"
+    },
+    "comparison": {
+      "accountRestInference": "passed",
+      "deployedNativeBindingInference": "passed"
+    },
+    "limitation": "Local remote-binding transport failed independently of FCMS domain and persistence; the cloud native-binding path passed",
+    "latestApplication": {
+      "verifiedAt": "2026-10-16T20:17:03.709Z",
+      "transport": "Wrangler local remote AI binding",
+      "sourceDigest": "ac0aabcff99454461f2ea5ea777adcc0189fce15185eeaa549d3fc80ac4eae3b",
+      "httpStatus": 502,
+      "traceId": "8a05475a5c5a41599a2387c14065275c",
+      "durationMs": 273,
+      "error": {
+        "code": "MODEL_UNAVAILABLE",
+        "message": "The configured model provider could not execute this request"
+      }
+    },
+    "proxyEnvironmentRemoval": "Same isolated Network connection lost failure",
+    "previousApplication": "Stale loaded Worker kept old build after dist-directory deletion; launcher restarted after atomic build replacement"
+  },
+  "buildOutputs": {
+    "dist/worker.js": "333be3fe6b592562eca0b7d78fb412d88c0c493440e6855e2c7ab72ce8fdacd4",
+    "dist/assets/assets/studio.js": "4400e10f74c5e4a8b839f15ce4273e7bb1ee2e42043503f30a9be1a79be44de1",
+    "dist/assets/assets/composer.js": "38b8055b1eb42ad063828208c3b176e89a78ffad7619996ea42b5b707a588c08",
+    "dist/assets/assets/style.css": "83c97757c1adcada0399f1a1932d3393935fec0a2dd2eeb2ddd6ede0bdf75030",
+    "dist/assets/assets/favicon.svg": "502bab35bb8d5fea4e6c6a2396362a2252839f9186450b1ba951e0f120d35f18"
+  },
+  "preDeploymentPages": "docs/evidence/cloud.pre-final-pages.json",
+  "continuityEvidence": "docs/evidence/cloud.ssg-continuity.json",
+  "noOpReapply": {
+    "verifiedAt": "2026-10-16T20:26:00.063Z",
+    "plan": "no changes",
+    "deploy": "Done: 0 succeeded",
+    "resourceNoops": [
+      "application",
+      "database",
+      "artifacts"
+    ],
+    "bindingNoops": [
+      "AI",
+      "ARTIFACTS",
+      "BOOTSTRAP_SECRET",
+      "DB",
+      "DISTRIBUTION",
+      "SESSION_SECRET"
+    ],
+    "migrationChecksumsStable": true,
+    "publicBytesAndEtagsStable": true
+  },
+  "continuityVerifiedForWorkerSourceDigest": "3b732724b3420aa5c2e6baa02e05c14559e520c19a072230aa6aafe08a4047be",
+  "nativeAIWrite": {
+    "verifiedAt": "2026-10-16T20:35:38.853Z",
+    "httpStatus": 201,
+    "traceId": "2af37b56b0ff435385b202eccf2853d1",
+    "durationMs": 23065,
+    "status": "completed",
+    "model": "@cf/meta/llama-3.1-8b-instruct-fp8",
+    "verified": true,
+    "tool": "create_cell",
+    "tenant": "alpha",
+    "localizedNoticeVerified": true,
+    "storedRecordVisible": true,
+    "delegatedActorAudited": true,
+    "auditEntries": 1,
+    "releaseOrPublishExecuted": false
+  }
+}

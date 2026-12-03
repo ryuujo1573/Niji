@@ -1,0 +1,82 @@
+{
+  "passed": true,
+  "verifiedAt": "2026-10-19T09:34:12.282Z",
+  "baseURL": "https://zako.tv/pub/",
+  "sourceDigest": "5e0e4d95b3acaac206bd643ddedfd0db3429c3b1cc141fd8830ee3df14cc989a",
+  "configurationDigest": "f2e37ff74e7f9007ea76d8b7c735841ccce2b5ef85b7d44bf913622e02c6a882",
+  "authenticator": "Chrome DevTools native CTAP2 resident credential with user verification",
+  "syntheticInvitationId": "15b9b712-d5d4-41a0-8c2c-24f24afc98f5",
+  "syntheticUserId": "3355d04d-5aa6-4dcd-9e7b-b8e9e569664b",
+  "realEmailSent": false,
+  "checks": [
+    "observed runtime matches the exact built configuration and source",
+    "registration requires a valid invitation",
+    "passkey enrollment requires a live session",
+    "cross-origin sign-in initiation is rejected",
+    "passkeys use the actual mounted hostname as their relying party",
+    "WebAuthn binding cookie is scoped to this application's passkey endpoints",
+    "synthetic invitation is single-use with the configured 48-hour expiry and no email send",
+    "new invitation links use the application mount",
+    "client-supplied role changes cannot alter invitation grants",
+    "opening an invitation has not signed in or granted a session",
+    "registration token is removed from the address bar before enrollment",
+    "invitation displays its fixed email identity",
+    "invitation-en: complete clean axe scan",
+    "Chinese invitation enrollment is localized",
+    "Japanese invitation enrollment is localized",
+    "mobile invitation layout has no horizontal overflow",
+    "explicit email verification creates and signs in the invited identity",
+    "verified invitation grants exactly admin in alpha and beta",
+    "new identity is email verified and no password or passkey is fabricated",
+    "used invitation cannot be consumed again",
+    "administrator invitations default to viewer rather than elevated privilege",
+    "administrator can select both authorized workspaces for future invitations",
+    "interrupted passwordless enrollment resumes the same account without regranting access",
+    "enrollment link cannot authenticate after the first passkey is registered",
+    "native WebAuthn resident credential with user verification enrolls through the Worker",
+    "passwordless account protects its final recovery credential",
+    "account-en: complete clean axe scan",
+    "mobile account layout has no horizontal overflow",
+    "registration session is revoked by sign-out",
+    "login-en: complete clean axe scan",
+    "native passkey signs into the same verified identity without a password",
+    "passkey session resolves current grants in both tenants",
+    "passkey login issues the existing protected session cookie contract",
+    "session cookie is scoped to this application mount",
+    "authentication cookies are not sent to the neighboring API Explorer application",
+    "replaying the captured signed assertion cannot create another session",
+    "both tenant grants have durable verified-invitation audit evidence",
+    "passkey user can use beta through the normal tenant-scoped application",
+    "pre-existing password credentials still sign in through their original entry point",
+    "password user retains original tenant and role restrictions",
+    "mounted tenant APIs enforce existing isolation rather than broadening the password user's access",
+    "existing author cannot use the new invitation API to elevate privileges or send mail",
+    "non-administrator account view does not offer tenant invitations",
+    "password-account-en: complete clean axe scan",
+    "validation leaves its browser sessions signed out",
+    "complete enrollment, passkey and password journeys have no browser runtime or console errors"
+  ],
+  "accessibility": [
+    {
+      "page": "invitation-en",
+      "violations": [],
+      "incomplete": 0
+    },
+    {
+      "page": "account-en",
+      "violations": [],
+      "incomplete": 0
+    },
+    {
+      "page": "login-en",
+      "violations": [],
+      "incomplete": 0
+    },
+    {
+      "page": "password-account-en",
+      "violations": [],
+      "incomplete": 0
+    }
+  ],
+  "consoleErrors": []
+}

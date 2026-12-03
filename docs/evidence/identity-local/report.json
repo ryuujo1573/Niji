@@ -1,0 +1,76 @@
+{
+  "passed": true,
+  "verifiedAt": "2026-10-19T08:46:57.886Z",
+  "baseURL": "http://localhost:8787",
+  "sourceDigest": "e828fe877580ca9ac18ab864e5a384faa6dd66900909f3ab682bf928403f7352",
+  "configurationDigest": "f02e5e68d05476e4c5b47a6117086628a15bef7da266c2e5d628d640305a81f1",
+  "authenticator": "Chrome DevTools native CTAP2 resident credential with user verification",
+  "syntheticInvitationId": "b9c23dab-32dd-4969-8c5c-9f52293598b1",
+  "syntheticUserId": "507f34aa-de39-4929-b4d4-f7e87cde094f",
+  "realEmailSent": false,
+  "checks": [
+    "observed runtime matches the exact built configuration and source",
+    "registration requires a valid invitation",
+    "passkey enrollment requires a live session",
+    "cross-origin sign-in initiation is rejected",
+    "synthetic invitation is single-use with the configured 48-hour expiry and no email send",
+    "client-supplied role changes cannot alter invitation grants",
+    "opening an invitation has not signed in or granted a session",
+    "registration token is removed from the address bar before enrollment",
+    "invitation displays its fixed email identity",
+    "invitation-en: complete clean axe scan",
+    "Chinese invitation enrollment is localized",
+    "Japanese invitation enrollment is localized",
+    "mobile invitation layout has no horizontal overflow",
+    "explicit email verification creates and signs in the invited identity",
+    "verified invitation grants exactly admin in alpha and beta",
+    "new identity is email verified and no password or passkey is fabricated",
+    "used invitation cannot be consumed again",
+    "administrator invitations default to viewer rather than elevated privilege",
+    "administrator can select both authorized workspaces for future invitations",
+    "interrupted passwordless enrollment resumes the same account without regranting access",
+    "enrollment link cannot authenticate after the first passkey is registered",
+    "native WebAuthn resident credential with user verification enrolls through the Worker",
+    "passwordless account protects its final recovery credential",
+    "account-en: complete clean axe scan",
+    "mobile account layout has no horizontal overflow",
+    "registration session is revoked by sign-out",
+    "login-en: complete clean axe scan",
+    "native passkey signs into the same verified identity without a password",
+    "passkey session resolves current grants in both tenants",
+    "passkey login issues the existing protected session cookie contract",
+    "replaying the captured signed assertion cannot create another session",
+    "both tenant grants have durable verified-invitation audit evidence",
+    "passkey user can use beta through the normal tenant-scoped application",
+    "pre-existing password credentials still sign in through their original entry point",
+    "password user retains original tenant and role restrictions",
+    "existing author cannot use the new invitation API to elevate privileges or send mail",
+    "non-administrator account view does not offer tenant invitations",
+    "password-account-en: complete clean axe scan",
+    "validation leaves its browser sessions signed out",
+    "complete enrollment, passkey and password journeys have no browser runtime or console errors"
+  ],
+  "accessibility": [
+    {
+      "page": "invitation-en",
+      "violations": [],
+      "incomplete": 0
+    },
+    {
+      "page": "account-en",
+      "violations": [],
+      "incomplete": 0
+    },
+    {
+      "page": "login-en",
+      "violations": [],
+      "incomplete": 0
+    },
+    {
+      "page": "password-account-en",
+      "violations": [],
+      "incomplete": 0
+    }
+  ],
+  "consoleErrors": []
+}

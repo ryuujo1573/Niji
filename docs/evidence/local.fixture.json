@@ -1,0 +1,9 @@
+{
+  "tenantId": "alpha",
+  "publicPath": "/sites/alpha/en",
+  "previewPath": "/preview/alpha/866157baa36c8bfa0962ee1d1773fc47a2151a5b5300c22b70a22dade7ac18cd/en",
+  "counterIds": [
+    "counter-astro",
+    "counter-nunjucks"
+  ]
+}

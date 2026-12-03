@@ -1,0 +1,49 @@
+{
+  "zoneId": "6b1eeac02cfecc70dafe076edc2d5c07",
+  "zoneName": "zako.tv",
+  "routes": [
+    {
+      "id": "6e5d82a521c64029bb57be5595201cd6",
+      "pattern": "zako.tv/api-explorer*",
+      "script": "api-explorer"
+    }
+  ],
+  "apexDNS": [
+    {
+      "id": "48f7abdc2f9482604a8c51d2a6b85f83",
+      "type": "AAAA",
+      "name": "zako.tv",
+      "proxied": true
+    },
+    {
+      "id": "114501157e256b30d4d271b633f0d29f",
+      "type": "MX",
+      "name": "zako.tv",
+      "proxied": false
+    },
+    {
+      "id": "b67d259fa27c639e7584a744bce4a4dc",
+      "type": "MX",
+      "name": "zako.tv",
+      "proxied": false
+    },
+    {
+      "id": "b54ec8e6421070bd6237eea2235e1443",
+      "type": "MX",
+      "name": "zako.tv",
+      "proxied": false
+    },
+    {
+      "id": "d634638955995f16b4c345df4a727d41",
+      "type": "TXT",
+      "name": "zako.tv",
+      "proxied": false
+    },
+    {
+      "id": "0ee3b9d2e73345af104632ff3b893251",
+      "type": "TXT",
+      "name": "zako.tv",
+      "proxied": false
+    }
+  ]
+}

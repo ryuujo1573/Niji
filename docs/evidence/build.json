@@ -1,0 +1,76 @@
+{
+  "verifiedAt": "2026-10-19T09:31:23.347Z",
+  "passed": true,
+  "sourceDigest": "5e0e4d95b3acaac206bd643ddedfd0db3429c3b1cc141fd8830ee3df14cc989a",
+  "configurationDigest": "f2e37ff74e7f9007ea76d8b7c735841ccce2b5ef85b7d44bf913622e02c6a882",
+  "lockDigest": "39f2d9b09fbc9605cea81736bd15c2813bf5c09e90310408ef5773b961870397",
+  "outputs": {
+    "dist/worker.js": "bbd8eeb562709a3487ec6be3580d986fcaa851b3ecef858fc2f5afc9b81ceb75",
+    "dist/assets/assets/studio.js": "51f7ab0134d254da34328c0c0150c5b9b892f53d2485e8555ed8636930f83435",
+    "dist/assets/assets/composer.js": "38b8055b1eb42ad063828208c3b176e89a78ffad7619996ea42b5b707a588c08",
+    "dist/assets/assets/style.css": "9b0dae8ddf4bef07586d02c2a2f34da19a208481c766e5817d44ec65862c17d6",
+    "dist/assets/assets/favicon.svg": "502bab35bb8d5fea4e6c6a2396362a2252839f9186450b1ba951e0f120d35f18"
+  },
+  "components": [
+    {
+      "id": "mail.cloudflare",
+      "version": "0.1.0"
+    },
+    {
+      "id": "security.rbac",
+      "version": "0.1.0"
+    },
+    {
+      "id": "store.d1",
+      "version": "0.1.0"
+    },
+    {
+      "id": "access.local",
+      "version": "0.1.0"
+    },
+    {
+      "id": "artifacts.r2",
+      "version": "0.1.0"
+    },
+    {
+      "id": "compiler.frontend",
+      "version": "0.1.0"
+    },
+    {
+      "id": "browser.cells",
+      "version": "0.1.0"
+    },
+    {
+      "id": "renderer.astro",
+      "version": "0.1.0"
+    },
+    {
+      "id": "renderer.nunjucks",
+      "version": "0.1.0"
+    },
+    {
+      "id": "rendering.snapshot",
+      "version": "0.1.0"
+    },
+    {
+      "id": "management.default",
+      "version": "0.1.0"
+    },
+    {
+      "id": "model.workers-ai",
+      "version": "0.1.0"
+    },
+    {
+      "id": "agents.default",
+      "version": "0.1.0"
+    },
+    {
+      "id": "rpc.http",
+      "version": "0.1.0"
+    },
+    {
+      "id": "studio.default",
+      "version": "0.1.0"
+    }
+  ]
+}

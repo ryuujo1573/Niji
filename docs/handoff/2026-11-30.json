@@ -1,0 +1,437 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-11-30",
+  "timezone": "Asia/Singapore",
+  "scope": "Current Pub working sources, architecture atlas and default FCMS PoC. Assessment and report only.",
+  "report_path": "docs/handoff/2026-11-30.md",
+  "path_base": "repository root",
+  "decision": {
+    "recommended_order": [
+      "A",
+      "B"
+    ],
+    "if_onboarding_real_tenants": [
+      "A",
+      "C"
+    ],
+    "rationale": "Default artifacts reproduce; a reduced provider set does not. Separate the reuse question from customer-operating readiness."
+  },
+  "source_locator": {
+    "tree": "working files, not HEAD",
+    "local_main": "3f4d67c3f2c96135cd3ebe746bfd5a888372a67d",
+    "advertised_remote_main": "3f4d67c3f2c96135cd3ebe746bfd5a888372a67d",
+    "head_tree": [
+      "LICENSE"
+    ],
+    "partially_staged": "AGENTS.md",
+    "implementation_in_remote_main": false
+  },
+  "baseline": {
+    "manifest": "deploy/enterprise/distribution.json",
+    "api_version": "fcms.zako.tv/v1alpha1",
+    "stage": "poc",
+    "process": "one Worker",
+    "component_ids": [
+      "mail.cloudflare",
+      "security.rbac",
+      "store.d1",
+      "access.local",
+      "artifacts.r2",
+      "compiler.frontend",
+      "browser.cells",
+      "renderer.astro",
+      "renderer.nunjucks",
+      "rendering.snapshot",
+      "management.default",
+      "model.workers-ai",
+      "agents.default",
+      "rpc.http",
+      "studio.default"
+    ],
+    "tenants": {
+      "alpha": [
+        "en",
+        "zh-CN",
+        "ja"
+      ],
+      "beta": [
+        "en",
+        "zh-CN",
+        "ja"
+      ]
+    },
+    "document_and_fragment_renderers": [
+      "astro",
+      "nunjucks"
+    ],
+    "kinds": [
+      "hero",
+      "counter",
+      "notice"
+    ],
+    "public_mounts": [
+      "https://zako.tv/pub/",
+      "https://pub-enterprise.me-0bb.workers.dev/"
+    ]
+  },
+  "current_evidence": {
+    "local": {
+      "scope": "Isolated export from git ls-files -co --exclude-standard; frozen install with network, no private runtime state, no pre-existing node_modules or generated files. Offline-only install lacked cache entries.",
+      "bun": "1.4.3",
+      "node": "26.11.1",
+      "commands_passed": [
+        "bun install --frozen-lockfile",
+        "bun run enterprise:build",
+        "bun deploy/local/generate.ts --types",
+        "bun run check",
+        "bun run test"
+      ],
+      "suite": {
+        "passed": 121,
+        "failed": 0,
+        "files": 14,
+        "expect_calls": 533
+      },
+      "build": {
+        "version": "0.1.0",
+        "runtime": "bun@1.4.3",
+        "sourceDigest": "5e0e4d95b3acaac206bd643ddedfd0db3429c3b1cc141fd8830ee3df14cc989a",
+        "configurationDigest": "f2e37ff74e7f9007ea76d8b7c735841ccce2b5ef85b7d44bf913622e02c6a882",
+        "lockDigest": "39f2d9b09fbc9605cea81736bd15c2813bf5c09e90310408ef5773b961870397",
+        "outputs": {
+          "dist/worker.js": "bbd8eeb562709a3487ec6be3580d986fcaa851b3ecef858fc2f5afc9b81ceb75",
+          "dist/assets/assets/studio.js": "51f7ab0134d254da34328c0c0150c5b9b892f53d2485e8555ed8636930f83435",
+          "dist/assets/assets/composer.js": "38b8055b1eb42ad063828208c3b176e89a78ffad7619996ea42b5b707a588c08",
+          "dist/assets/assets/style.css": "9b0dae8ddf4bef07586d02c2a2f34da19a208481c766e5817d44ec65862c17d6",
+          "dist/assets/assets/favicon.svg": "502bab35bb8d5fea4e6c6a2396362a2252839f9186450b1ba951e0f120d35f18"
+        }
+      },
+      "matches_docs_evidence_build_json": [
+        "sourceDigest",
+        "configurationDigest",
+        "lockDigest",
+        "outputs"
+      ],
+      "hosted_ci_checked": false
+    },
+    "atlas": {
+      "local_build": "passed",
+      "pages": 10,
+      "passed_checks": [
+        "website/scripts/check-aspect-flows.ts",
+        "website/scripts/check-entity-model.ts",
+        "website/scripts/check-exhibit-motion.ts",
+        "website/scripts/check-flow-scene.ts",
+        "website/scripts/check-sculpture-contacts.ts",
+        "website/scripts/check-sculptures.ts"
+      ],
+      "largest_emitted_js_bytes": 672282,
+      "sitemap_review": [
+        "/probe/",
+        "/guides/example/",
+        "/reference/example/"
+      ],
+      "anonymous_hosted_get": {
+        "url": "https://pub-architecture-atlas.coohom-5773.chatgpt.site/",
+        "status": 401
+      }
+    },
+    "public_http": {
+      "scope": "Unauthenticated GET; no control-plane readback or authenticated actions",
+      "identified_client": "FCMS status review/1.0",
+      "health": [
+        {
+          "url": "https://zako.tv/pub/api/health",
+          "http_status": 200,
+          "status": "ready",
+          "source_digest": "5e0e4d95b3acaac206bd643ddedfd0db3429c3b1cc141fd8830ee3df14cc989a",
+          "configuration_digest": "f2e37ff74e7f9007ea76d8b7c735841ccce2b5ef85b7d44bf913622e02c6a882"
+        },
+        {
+          "url": "https://pub-enterprise.me-0bb.workers.dev/api/health",
+          "http_status": 200,
+          "status": "ready",
+          "source_digest": "5e0e4d95b3acaac206bd643ddedfd0db3429c3b1cc141fd8830ee3df14cc989a",
+          "configuration_digest": "f2e37ff74e7f9007ea76d8b7c735841ccce2b5ef85b7d44bf913622e02c6a882"
+        }
+      ],
+      "sample_html": [
+        {
+          "url": "https://zako.tv/pub/",
+          "http_status": 200,
+          "title": "FCMS — Enterprise Studio",
+          "cache_control": "no-store, no-transform"
+        },
+        {
+          "url": "https://zako.tv/pub/sites/alpha/en",
+          "http_status": 200,
+          "title": "alpha workspace v1",
+          "cache_control": "public, max-age=0, must-revalidate, no-transform",
+          "etag": "W/\"alpha:en:a47c9805442de3a559cc3e0e980239622e5816d5cd950db9e57921c694472720:e871fbcc1e20a1f8584e40c71f92d54f7a04564a4a44a2a5bb5639149955e9a4:/pub\""
+        }
+      ],
+      "different_client": {
+        "client": "Python urllib default user agent",
+        "sweep": {
+          "collected_at": "2026-11-30T15:08:25.617408+00:00",
+          "method": "unauthenticated GET",
+          "responses": [
+            {
+              "url": "https://zako.tv/pub/sites/alpha/en",
+              "error": "HTTP Error 403: Forbidden"
+            },
+            {
+              "url": "https://zako.tv/pub/sites/alpha/ja",
+              "error": "HTTP Error 403: Forbidden"
+            },
+            {
+              "url": "https://zako.tv/pub/sites/alpha/zh-CN",
+              "error": "HTTP Error 403: Forbidden"
+            },
+            {
+              "url": "https://zako.tv/pub/sites/beta/en",
+              "error": "HTTP Error 403: Forbidden"
+            },
+            {
+              "url": "https://zako.tv/pub/sites/beta/ja",
+              "error": "HTTP Error 403: Forbidden"
+            },
+            {
+              "url": "https://zako.tv/pub/sites/beta/zh-CN",
+              "error": "HTTP Error 403: Forbidden"
+            }
+          ]
+        },
+        "followup_alpha_en": {
+          "status": 403,
+          "server": "cloudflare",
+          "content_type": "text/plain; charset=UTF-8",
+          "cf_ray": "a62ac4d08aa7a9bc-AMS"
+        },
+        "attribution": "Rule and cause unknown; distinguish browser availability from machine-client access."
+      }
+    },
+    "fresh_browser": {
+      "url": "https://zako.tv/pub/sites/alpha/en",
+      "client": "Chrome",
+      "sign_in_performed": false,
+      "heading": "alpha workspace v1",
+      "action": "Click Add one on the first alpha count v1 only",
+      "counter_values_before": [
+        2,
+        2
+      ],
+      "counter_values_after": [
+        3,
+        2
+      ]
+    },
+    "subset_experiment": {
+      "scope": "In-memory resolution and localized notice validation only; no variant built or deployed",
+      "entrypoints": [
+        "shared/distribution/index.ts#resolveDistribution",
+        "deploy/enterprise/catalog.ts#componentCatalog",
+        "shared/composition/index.ts#validateCell",
+        "apps/studio/client.ts"
+      ],
+      "cases": [
+        {
+          "id": "default",
+          "result": 15
+        },
+        {
+          "id": "no-agents-or-model",
+          "result": 13
+        },
+        {
+          "id": "no-agents-model-or-nunjucks",
+          "code": "MISSING_PROVIDER",
+          "message": "rendering.snapshot requires renderer.nunjucks@1, but no selected component provides it"
+        },
+        {
+          "id": "one-locale-correct",
+          "result": "accepted"
+        },
+        {
+          "id": "one-locale-studio-shape",
+          "code": "INVALID_INPUT",
+          "message": "Localized content contains unsupported fields"
+        }
+      ]
+    }
+  },
+  "historical_evidence": [
+    {
+      "path": "docs/evidence/local.journey.json",
+      "date_utc": "2026-10-16T20:35:15.976Z",
+      "source_digest": "e871fbcc1e20a1f8584e40c71f92d54f7a04564a4a44a2a5bb5639149955e9a4",
+      "scope": "49 local HTTP checks"
+    },
+    {
+      "path": "docs/evidence/cloud.journey.json",
+      "date_utc": "2026-10-16T20:38:15.342Z",
+      "source_digest": "e871fbcc1e20a1f8584e40c71f92d54f7a04564a4a44a2a5bb5639149955e9a4",
+      "scope": "54 cloud HTTP checks including real Workers AI"
+    },
+    {
+      "path": "docs/evidence/cloud-browser/browser-report.json",
+      "date_utc": "2026-10-16T20:40:59.196Z",
+      "source_digest": "e871fbcc1e20a1f8584e40c71f92d54f7a04564a4a44a2a5bb5639149955e9a4",
+      "scope": "39 browser checks on original PoC"
+    },
+    {
+      "path": "docs/evidence/build.json",
+      "date_utc": "2026-10-19T09:31:23.347Z",
+      "source_digest": "5e0e4d95b3acaac206bd643ddedfd0db3429c3b1cc141fd8830ee3df14cc989a",
+      "scope": "repeated five-output build on mounted release"
+    },
+    {
+      "path": "docs/evidence/cloud.deployment.json",
+      "date_utc": "2026-10-19T09:33:00.857Z",
+      "source_digest": "5e0e4d95b3acaac206bd643ddedfd0db3429c3b1cc141fd8830ee3df14cc989a",
+      "scope": "latest resource readback with some earlier model/continuity entries; consult each entry identity"
+    },
+    {
+      "path": "docs/evidence/routes-cloud-browser/browser-report.json",
+      "date_utc": "2026-10-19T09:33:50.585Z",
+      "source_digest": "5e0e4d95b3acaac206bd643ddedfd0db3429c3b1cc141fd8830ee3df14cc989a",
+      "scope": "41 mounted Studio/public checks, four clean axe scans"
+    },
+    {
+      "path": "docs/evidence/routes-cloud-identity/report.json",
+      "date_utc": "2026-10-19T09:34:12.282Z",
+      "source_digest": "5e0e4d95b3acaac206bd643ddedfd0db3429c3b1cc141fd8830ee3df14cc989a",
+      "scope": "46 mounted synthetic identity checks, four clean axe scans; no real email sent"
+    },
+    {
+      "path": "docs/evidence/routes-cloud.json",
+      "date_utc": "2026-10-19T09:34:17.916Z",
+      "source_digest": "5e0e4d95b3acaac206bd643ddedfd0db3429c3b1cc141fd8830ee3df14cc989a",
+      "scope": "six pages, eight distinct assets, two mounts, sibling route and DNS continuity"
+    }
+  ],
+  "proposed_work": [
+    {
+      "id": "A",
+      "owner_role": "repository owner",
+      "proposal": "Capture a reviewed, shareable source baseline.",
+      "condition": "Before handing code to someone with only a clone; requires separate Git authorization.",
+      "source_paths": [
+        "AGENTS.md",
+        ".gitignore",
+        ".github/workflows/enterprise.yml",
+        "tooling/build/index.ts"
+      ],
+      "accept_when": [
+        "A different checkout can obtain all required inputs and reproduce the default build and suite.",
+        "Review operational evidence separately from source; no private credentials/state in the revision."
+      ]
+    },
+    {
+      "id": "B",
+      "owner_role": "distribution owner",
+      "proposal": "Prove one English tenant, Astro only, no agents/model.",
+      "condition": "First platform experiment on a retrievable baseline. Use independent resources, not the current PoC.",
+      "source_paths": [
+        "deploy/enterprise/distribution.json",
+        "deploy/enterprise/catalog.ts",
+        "deploy/enterprise/config.ts",
+        "tooling/build/index.ts",
+        "services/rendering/index.ts",
+        "apps/studio/client.ts",
+        "apps/enterprise/worker.ts",
+        "deploy/local/generate.ts",
+        "deploy/enterprise/alchemy.run.ts",
+        "deploy/enterprise/verify.ts"
+      ],
+      "accept_when": [
+        "Isolated reduced variant: author through publish v1 and v2, roll back to v1.",
+        "No AI dependency or unavailable authoring choices; explicit disabled-operation response.",
+        "Default mixed fragments, both mounts and archived releases retain their contracts."
+      ]
+    },
+    {
+      "id": "C",
+      "owner_role": "IAM and operations owners",
+      "proposal": "Establish offboarding, credential recovery and restore procedures.",
+      "condition": "Before a real tenant pilot.",
+      "source_paths": [
+        "services/access/enrollment.ts",
+        "apps/enterprise/worker.ts",
+        "services/management/index.ts",
+        "deploy/enterprise/alchemy.run.ts"
+      ],
+      "accept_when": [
+        "Active session and stale write lose one revoked grant only.",
+        "Restore content/artifacts in isolation and reconcile current authority/audit.",
+        "Protected state and deployment serialization in place before concurrent deployments."
+      ]
+    },
+    {
+      "id": "D",
+      "owner_role": "publishing owner",
+      "proposal": "Enable replacement independent approval of the same digest.",
+      "condition": "When blocked reviews must be recoverable without a content change.",
+      "source_paths": [
+        "services/management/index.ts",
+        "services/persistence/index.ts",
+        "traits/frontend/index.ts"
+      ],
+      "accept_when": [
+        "Revoked reviewer cannot authorize publish; a new eligible independent reviewer can.",
+        "Commit-time revocation still blocks.",
+        "Rollback policy decided separately."
+      ]
+    },
+    {
+      "id": "E",
+      "owner_role": "Studio and storage owners",
+      "proposal": "Add deterministic pagination and selection of known authorized resources.",
+      "condition": "Before larger tenant catalogs.",
+      "source_paths": [
+        "services/persistence/index.ts",
+        "apps/studio/client.ts",
+        "services/agents/index.ts"
+      ],
+      "accept_when": [
+        "201st record discoverable; 40-item planning context does not preclude explicitly selected authorized release.",
+        "Preserve array API consumers and cross-tenant isolation."
+      ]
+    },
+    {
+      "id": "F",
+      "owner_role": "agent owner",
+      "proposal": "Reconcile interrupted tool effects under a stable operation key.",
+      "condition": "Before unattended agent writes.",
+      "source_paths": [
+        "services/agents/index.ts",
+        "services/management/index.ts",
+        "services/persistence/index.ts"
+      ],
+      "accept_when": [
+        "An interrupted run reaches an intelligible terminal result without duplicate effects, with current authority and correlated audit."
+      ]
+    },
+    {
+      "id": "G",
+      "owner_role": "delivery owner",
+      "proposal": "Measure sealed public read cost before introducing immutable caching.",
+      "condition": "When representative public workload or latency target is available.",
+      "source_paths": [
+        "apps/enterprise/worker.ts",
+        "services/rendering/index.ts",
+        "services/persistence/index.ts"
+      ],
+      "accept_when": [
+        "If caching is justified: stable archived bytes and correct per-mount ETags; prompt pointer changes, private previews and tenant isolation retained."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not infer hosted release or production acceptance from tests or an atlas diagram.",
+    "Do not replay mutating cloud journeys, send invitations, invoke paid models or deploy on this report’s authority.",
+    "Keep root-host invitation/password/passkey behavior and mounted paths distinct.",
+    "Inspect current working changes; do not reset or stage the tree wholesale.",
+    "Follow AGENTS.md; read docs/agents/astro.md before an Astro edit."
+  ]
+}
