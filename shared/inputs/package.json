@@ -1,0 +1,1 @@
+{"name":"@zako.tv/inputs","version":"0.1.0","type":"module","exports":{".":"./index.ts"},"dependencies":{"@zako.tv/frontend-protocol":"workspace:*","@zako.tv/identity-protocol":"workspace:*","@zako.tv/security":"workspace:*"}}

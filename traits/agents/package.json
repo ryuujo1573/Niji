@@ -1,0 +1,1 @@
+{"name":"@zako.tv/agent-protocol","version":"0.1.0","type":"module","exports":{".":"./index.ts"},"dependencies":{"@zako.tv/identity-protocol":"workspace:*","effect":"4.0.5"}}
